@@ -1,0 +1,15 @@
+.lake/
+*.olean
+*.ilean
+*.aux
+*.out
+*.log
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+.DS_Store
+__pycache__/
+certificate/verify
+certificate/run.txt
+certificate/rerun.txt
+local-audit.txt

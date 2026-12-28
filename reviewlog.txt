@@ -1,0 +1,8 @@
+HumanReview.same_statement : claim ↔ Hilbert.MaximumConjecture
+'HumanReview.same_statement' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hilbert.feasible {m l : ℕ} (hm : 1 ≤ m) : (∃ I, Hilbert.InClass m l I) ↔ m * (m + 1) * (m + 2) ≤ 6 * l
+Hilbert.attained {m l : ℕ} (h : ∃ I, Hilbert.InClass m l I) : ∃ I, Hilbert.InClass m l I ∧ Hilbert.T I = Hilbert.M m l
+Hilbert.finiteT (I : Ideal Hilbert.R) [FiniteDimensional ℂ (Hilbert.A I)] : FiniteDimensional ℂ (Hilbert.Tangent I)
+Hilbert.final_reduction : Hilbert.MaximumConjecture ↔ Hilbert.Outstanding
+Hilbert.sufficient (bound : Hilbert.GapBound) : Hilbert.MaximumConjecture
+'Hilbert.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,138 @@
+structure Hilbert.InClass (m l : ℕ) (I : Ideal R) : Prop
+number of parameters: 3
+fields:
+  Hilbert.InClass.monomial : ∀ f ∈ I, ∀ a ∈ MvPolynomial.support f, mon a ∈ I
+  Hilbert.InClass.stable : ∀ (a : Exp) (i j : Fin 3), i < j → mon (a + e j) ∈ I → mon (a + e i) ∈ I
+  Hilbert.InClass.power : MvPolynomial.X 0 ^ m ∈ I
+  Hilbert.InClass.least : ∀ n < m, MvPolynomial.X 0 ^ n ∉ I
+  Hilbert.InClass.finite : FiniteDimensional ℂ (A I)
+  Hilbert.InClass.length : Module.finrank ℂ (A I) = l
+constructor:
+  Hilbert.InClass.mk {m l : ℕ} {I : Ideal R} (monomial : ∀ f ∈ I, ∀ a ∈ MvPolynomial.support f, mon a ∈ I)
+    (stable : ∀ (a : Exp) (i j : Fin 3), i < j → mon (a + e j) ∈ I → mon (a + e i) ∈ I)
+    (power : MvPolynomial.X 0 ^ m ∈ I) (least : ∀ n < m, MvPolynomial.X 0 ^ n ∉ I) (finite : FiniteDimensional ℂ (A I))
+    (length : Module.finrank ℂ (A I) = l) : InClass m l I
+def Hilbert.MaximumConjecture : Prop :=
+∀ (m l : ℕ), 1 ≤ m → (m + 1) * (m + 2) * (m + 3) ≤ 6 * l → M m l < M (m + 1) l
+def Hilbert.Remaining : Prop :=
+∀ (m d p : ℕ),
+  2 ≤ m →
+    m + 1 ≤ d →
+      d < 5 * (m + 1) →
+        vol (m + 1) d + p < vol (m + 1) (d + 1) →
+          (m + 1) * (d - (m + 1) + 1) * (d + 1) + 2 * widthSum (m + 1) d ≤ 2 * (2 * m + 1) * p →
+            StaircaseStep m (vol (m + 1) d + p)
+Hilbert.feasible {m l : ℕ} (hm : 1 ≤ m) : (∃ I, InClass m l I) ↔ m * (m + 1) * (m + 2) ≤ 6 * l
+Hilbert.first_gap (l : ℕ) (hl : 4 ≤ l) : M 1 l + 3 ≤ M 2 l
+Hilbert.uniform_upper {I : Ideal R} {m l : ℕ} (hi : InClass m l I) : T I + 2 * penalty m ≤ (2 * m + 1) * l
+Hilbert.penalty_formula (m : ℕ) : 24 * penalty m + m * (m + 1) * (m + 2) = m * m * (m + 1) * (m + 2)
+Hilbert.tangent_formula (I : Ideal R) [FiniteDimensional ℂ (A I)] :
+  T I + Module.finrank ℂ (A I) * Module.finrank ℂ (A I) = Module.finrank ℂ (A I) + Module.finrank ℂ ↥(Solutions I)
+Hilbert.maximum_large {m l : ℕ} (hm : 1 ≤ m) (hl : 61 * (m + 1) ^ 3 + 27 * (m + 1) ^ 2 + 2 * (m + 1) ≤ 6 * l) :
+  M m l < M (m + 1) l
+Hilbert.maximum_interval {m d p : ℕ} (hm : 1 ≤ m) (hd : m + 1 ≤ d)
+  (hp : 2 * (2 * m + 1) * p < (m + 1) * (d - (m + 1) + 1) * (d + 1)) :
+  M m (vol (m + 1) d + p) < M (m + 1) (vol (m + 1) d + p)
+Hilbert.maximum_first_length {m l : ℕ} (hm : 1 ≤ m) (hl : 6 * l = (m + 1) * (m + 2) * (m + 3)) : M m l < M (m + 1) l
+Hilbert.sharp_step {d m p : ℕ} (hd : m + 1 ≤ d)
+  (hp : 2 * (2 * m + 1) * p < (m + 1) * (d - (m + 1) + 1) * (d + 1) + 2 * widthSum (m + 1) d) :
+  Step m (vol (m + 1) d + p)
+Hilbert.at_simplex {r : ℕ} (hr : 1 ≤ r) : M r (vol r r) = (widthSum r (r + 1) + 1) * widthSum r r
+Hilbert.reduction : MaximumConjecture ↔ Remaining
+'Hilbert.feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hilbert.tangent_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hilbert.first_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hilbert.uniform_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hilbert.penalty_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hilbert.maximum_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hilbert.maximum_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hilbert.maximum_first_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hilbert.sharp_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hilbert.at_simplex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hilbert.Boxes.normalized' depends on axioms: [propext, Quot.sound]
+'Hilbert.Boxes.meaning' depends on axioms: [propext, Quot.sound]
+'Hilbert.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Hilbert.Beats : ℕ → ℕ → ℕ → ℕ → Prop :=
+fun m d k p =>
+  (2 * m + 1) * (sizeB (m + 1) d k + p) + 2 * penalty (m + 1) + k * (m + 1 - k) * (m + 3) <
+    (2 * (m + 1) + 1) * sizeB (m + 1) d k + 3 * p + 2 * penalty m
+def Hilbert.Residual : Prop :=
+∀ (m d k p : ℕ),
+  4 ≤ m →
+    m + 1 ≤ d →
+      4 * (d - (m + 1)) * d < (m + 1) ^ 2 →
+        k < m + 1 → p + k ≤ d → ¬Beats m d k p → StaircaseStep m (sizeB (m + 1) d k + p)
+Hilbert.maximum_two {l : ℕ} (hl : 10 ≤ l) : M 2 l < M 3 l
+Hilbert.maximum_three {l : ℕ} (hl : 20 ≤ l) : M 3 l < M 4 l
+Hilbert.maximum_slim {m d l : ℕ} (hm : 1 ≤ m) (hd : m + 1 ≤ d) (hl : vol (m + 1) d ≤ l)
+  (hq : (m + 1) ^ 2 ≤ 4 * (d - (m + 1)) * d) : M m l < M (m + 1) l
+Hilbert.comparison_lower {r d k : ℕ} (hr : 2 ≤ r) (hd : r ≤ d) (hk : k < r) (p : ℕ) :
+  (2 * r + 1) * sizeB r d k + 3 * p ≤ T (outside (stairs r d k p)) + 2 * penalty r + k * (r - k) * (r + 2)
+Hilbert.comparison_step {m d k p : ℕ} (hm : 1 ≤ m) (hd : m + 1 ≤ d) (hk : k < m + 1) (h : Beats m d k p) :
+  Step m (sizeB (m + 1) d k + p)
+Hilbert.near_equality {I : Ideal R} {m l : ℕ} (hi : InClass m l I) (hm : 2 ≤ m)
+  (ht : (2 * m + 1) * l < T I + 2 * penalty m + 2) : ∃ d, m ≤ d ∧ l = vol m d ∧ I = outside (slab m d)
+Hilbert.strict_upper {I : Ideal R} {m l : ℕ} (hi : InClass m l I) (hm : 2 ≤ m) (hn : ∀ (d : ℕ), m ≤ d → l ≠ vol m d) :
+  T I + 2 * penalty m + 2 ≤ (2 * m + 1) * l
+Hilbert.upper28 {I : Ideal R} (hi : InClass 3 28 I) : T I ≤ 184
+Hilbert.residual_iff : MaximumConjecture ↔ Residual
+'Hilbert.maximum_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hilbert.maximum_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hilbert.maximum_slim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hilbert.comparison_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hilbert.comparison_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hilbert.near_equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hilbert.strict_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hilbert.upper28' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hilbert.residual_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Hilbert.TiedOrBetter : ℕ → ℕ → ℕ → ℕ → Prop :=
+fun m d k p =>
+  (2 * m + 1) * (sizeB (m + 1) d k + p) + 2 * penalty (m + 1) + k * (m + 1 - k) * (m + 3) ≤
+    (2 * (m + 1) + 1) * sizeB (m + 1) d k + 3 * p + 2 * penalty m
+def Hilbert.Outstanding : Prop :=
+∀ (m d k p : ℕ),
+  4 ≤ m →
+    m + 1 ≤ d →
+      4 * (d - (m + 1)) * d < (m + 1) ^ 2 →
+        k < m + 1 →
+          p + k ≤ d →
+            ¬TiedOrBetter m d k p →
+              (∀ (a : ℕ), m ≤ a → sizeB (m + 1) d k + p ≠ vol m a) → StaircaseStep m (sizeB (m + 1) d k + p)
+Hilbert.slab_step {m a : ℕ} (hm : 1 ≤ m) (ha : m ≤ a) (hl : (m + 1) * (m + 2) * (m + 3) ≤ 6 * vol m a) :
+  Step m (vol m a)
+Hilbert.tie_step {m d k p : ℕ} (hm : 2 ≤ m) (hd : m + 1 ≤ d) (hk : k < m + 1) (h : TiedOrBetter m d k p) :
+  Step m (sizeB (m + 1) d k + p)
+Hilbert.maximum_four {l : ℕ} (hl : 35 ≤ l) (h44 : l ≠ 44) (h45 : l ≠ 45) (h48 : l ≠ 48) (h49 : l ≠ 49) : M 4 l < M 5 l
+Hilbert.first_43 {l m : ℕ} (hm : 1 ≤ m) (hl : (m + 1) * (m + 2) * (m + 3) ≤ 6 * l) (hb : l ≤ 43) : M m l < M (m + 1) l
+Hilbert.final_reduction : MaximumConjecture ↔ Outstanding
+'Hilbert.slab_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hilbert.tie_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hilbert.maximum_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hilbert.first_43' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hilbert.final_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Hilbert.deficit : ℕ → ℕ → Ideal R → ℕ :=
+fun m l I =>
+  2 * (m * l - (Module.finrank ℂ ↥(PlaneEnd I) + penalty m)) + Module.finrank ℂ ↥(LinearMap.range (obstruction I))
+def Hilbert.GapBound : Prop :=
+∀ (m d k p : ℕ),
+  4 ≤ m →
+    m + 1 ≤ d →
+      4 * (d - (m + 1)) * d < (m + 1) ^ 2 →
+        k < m + 1 →
+          p + k ≤ d →
+            ¬TiedOrBetter m d k p →
+              (∀ (a : ℕ), m ≤ a → sizeB (m + 1) d k + p ≠ vol m a) →
+                ∀ (I : Ideal R),
+                  InClass m (sizeB (m + 1) d k + p) I →
+                    (2 * m + 1) * (sizeB (m + 1) d k + p) + 2 * penalty (m + 1) + k * (m + 1 - k) * (m + 3) <
+                      (2 * (m + 1) + 1) * sizeB (m + 1) d k + 3 * p + 2 * penalty m +
+                        deficit m (sizeB (m + 1) d k + p) I
+Hilbert.tangent_obstruction (I : Ideal R) [FiniteDimensional ℂ (A I)] :
+  T I + Module.finrank ℂ ↥(LinearMap.range (obstruction I)) =
+    Module.finrank ℂ (A I) + 2 * Module.finrank ℂ ↥(PlaneEnd I)
+Hilbert.exact_deficit {m l : ℕ} {I : Ideal R} (hi : InClass m l I) :
+  T I + 2 * penalty m + deficit m l I = (2 * m + 1) * l
+Hilbert.sufficient (bound : GapBound) : MaximumConjecture
+'Hilbert.tangent_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hilbert.exact_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hilbert.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
