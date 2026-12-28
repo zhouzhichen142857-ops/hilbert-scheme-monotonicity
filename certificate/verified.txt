@@ -1,0 +1,11 @@
+normalized intervals checked: 10240
+blocks with G>=0: 47692225
+intervals visited: 1240990505
+first power test: 477772540
+second power test: 125144861
+penalty: 95427
+last block: 177737
+discrete: 1259
+enumerated sums: 126
+tables checked: 1643504
+range 1 .. 999 unresolved 0
