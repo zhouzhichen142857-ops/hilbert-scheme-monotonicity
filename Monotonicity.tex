@@ -1,0 +1,2570 @@
+% Standalone source. Compile twice with pdfLaTeX, or run latexmk -pdf Monotonicity.tex.
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs}
+\usepackage[a4paper,textwidth=156mm,textheight=239mm,centering,headsep=7mm]{geometry}
+\usepackage{xcolor}
+\definecolor{inkblue}{RGB}{22,54,87}
+\usepackage[colorlinks=true,allcolors=inkblue,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdfauthor={Zhichen Zhou},pdftitle={Strict monotonicity of local tangent-space maxima in three variables},
+  pdfsubject={AI-generated research manuscript. No human audit. Partial Lean verification.},
+  pdfkeywords={Hilbert scheme, tangent space, monomial ideal, Borel-fixed ideal, Lean 4}}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{1em}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+
+\usepackage{needspace,etoolbox}
+\newcommand{\reserveblock}[1]{\BeforeBeginEnvironment{#1}{\Needspace{5\baselineskip}}}
+\forcsvlist{\reserveblock}{theorem,lemma,observation,example,definition,remark,motivation}
+\AtBeginDocument{\setlength{\parindent}{12pt}}
+\usepackage[shortlabels]{enumitem}
+\setlist[enumerate]{label=\textup{(\roman*)},leftmargin=2.2em,
+  itemsep=2pt,topsep=3pt,parsep=0pt}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{observation}[theorem]{Observation}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{motivation}[theorem]{Motivation}
+\numberwithin{equation}{section}
+\newcommand{\repo}{https://github.com/zhouzhichen142857-ops/hilbert-scheme-monotonicity}
+
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\cB}{\mathcal B}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\rk}{rank}
+\DeclareMathOperator{\tr}{tr}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\texttt{arXiv:#1}}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\midB}{B_{\mathrm{mid}}}
+
+\title[Strict monotonicity in three variables]{Strict monotonicity of local tangent-space\\ maxima in three variables}
+\author{Zhichen Zhou}
+\address{Department of Mathematics, Stockholm University}
+\email{zhichen.zhou@math.su.se}
+\date{1 January 2027}
+\subjclass[2020]{Primary 14C05. Secondary 13F55}
+\keywords{Hilbert scheme of points, tangent space, Borel-fixed ideal}
+\begin{document}
+\begin{abstract}
+For Borel-fixed ideals of fixed colength in $\C[x,y,z]$, we propose a
+computer-assisted proof that the maximum tangent dimension increases
+strictly with the least exponent of a pure power of $x$ in the ideal.
+\end{abstract}
+\maketitle
+\markboth{Zhichen Zhou}{Strict monotonicity in three variables}
+
+\section{Introduction}\label{sec:intro}
+
+A closed point of the Hilbert scheme of $\ell$ points in affine three-space
+over $\C$ is an ideal $I$ of $R=\C[x,y,z]$ with
+$\dim_{\C}R/I=\ell$. The tangent dimension
+\[
+ T(I)=\dim_{\C}\Hom_R(I,R/I)
+\]
+counts independent first-order deformations of $I$ in affine space. Even at length
+four the dimensions differ. Four distinct points have twelve
+independent coordinate displacements. The first infinitesimal neighbourhood of the origin, defined by
+$(x,y,z)^2$, has eighteen tangent directions. Example~\ref{ex:fourpoints}
+gives the calculation.
+
+We ask how the maximum changes when we prescribe the least pure
+power of $x$ in a Borel-fixed ideal. Throughout, dimensions and ranks are
+over $\C$, all lengths and exponents are integers, and $\N$ includes zero.
+
+\begin{definition}[Local maxima]\label{def:local}
+Order the variables by $x>y>z$. A monomial ideal is \emph{strongly
+stable} if replacing any one variable in a monomial of the ideal by
+an earlier variable gives a monomial of the ideal. These are precisely
+the ideals fixed by the invertible upper triangular changes of variables,
+called \emph{Borel-fixed ideals}. For a monomial ideal $I$, a monomial outside $I$ is
+\emph{standard}. Its exponent vector is a box of the \emph{staircase}
+of $I$.
+
+For $m,\ell\ge1$ let $\cB_m(\ell)$ consist of the Borel-fixed ideals of
+colength $\ell$ with $x^{m-1}\notin I$ and $x^m\in I$. We call $m$ the
+\emph{exponent} of $I$. For each nonempty class put
+\[
+ M_m(\ell)=\max_{I\in\cB_m(\ell)}T(I).
+\]
+For $a\in\N$ write
+$t(a)=\binom{a+1}{2}$, $H(a)=\binom{a+2}{3}$ and $h(a)=\binom{a+2}{4}$,
+with $\binom ab=0$ for $b>a$.
+\end{definition}
+
+The class $\cB_m(\ell)$ is finite and is nonempty exactly for
+$\ell\ge H(m)$. Thus the hypothesis on $\ell$ below is precisely
+the common domain of the two maxima.
+
+\begin{theorem}[Strict monotonicity, proposed computer-assisted result]\label{thm:main}
+For all $m\ge1$ and $\ell\ge H(m+1)$,
+\[
+ \boxed{M_m(\ell)<M_{m+1}(\ell).}
+\]
+\end{theorem}
+\noindent We defer the proof to Section~\ref{sec:finite}, page~\pageref{proof:main}.
+
+The proof compares every staircase of exponent $m$ with one explicit
+staircase of exponent $m+1$. A triangular slice of width $b$ consists
+of the monomials $y^jz^a$ with $j+a<b$ and has $t(b)$ boxes.
+
+\begin{theorem}[Explicit comparison, proposed]\label{thm:comparison}
+Let $r=m+1$ and $\ell\ge H(r)$. For a list
+$v=(v_0,\ldots,v_{r-1})$ of positive widths define
+\[
+ C(v)=\sum_{i=0}^{r-1}t(v_i),\qquad
+ F(v)=\sum_{0\le i<j<r}(v_i+1)v_j.
+\]
+Start with $v=(r,r-1,\ldots,1)$. Increase one entry by one
+at each step in cyclic order from left to right. Stop just before
+the next increase would make $C(v)>\ell$. The final list satisfies
+\[
+ M_m(\ell)<3\ell+2F(v)\le M_r(\ell).
+\]
+The right inequality is witnessed by the $r$ triangular slices
+of widths $v_i$ at $x$-exponents $i$, with the pure $z$-column
+extended by $\ell-C(v)$ boxes.
+\end{theorem}
+\noindent We defer the proof to Section~\ref{sec:finite}, page~\pageref{proof:comparison}.
+
+To see the equivalence in Definition~\ref{def:local}, choose a
+diagonal substitution with distinct eigenvalues on the monomials
+of a given polynomial. Polynomial interpolation in this substitution
+extracts each monomial, so every Borel-fixed ideal is monomial.
+For an earlier variable $u$ and a later one $v$, the coefficient
+of $\lambda$ under $v\mapsto v+\lambda u$ replaces one $v$ by $u$
+with a nonzero factor whenever $v$ occurs. Interpolation in $\lambda$
+therefore gives strong stability over $\C$. Conversely, triangular
+substitutions expand into allowed replacements.
+
+To check the domain, suppose $x^{m-1}\notin I$. A monomial
+of degree $a<m$ in $I$ would give $x^a\in I$ by strong stability,
+hence $x^{m-1}\in I$. Thus every monomial of degree below $m$ is
+standard. There are $H(m)$ such monomials.
+Conversely, these monomials together with $\ell-H(m)$ successive
+pure powers starting at $z^m$ form a staircase in $\cB_m(\ell)$
+for every $\ell\ge H(m)$. The stated set is closed under division
+and under replacement by later variables. Each exponent in a staircase
+of size $\ell$ is less than $\ell$ by division, so each nonempty
+class is finite. Thus the stated maxima exist.
+
+The strict upper bound is the difficulty. At length $28$ the
+uniform bound of Mackenzie and Rezaee \cite[Theorem~A]{MR} gives
+$M_3(28)\le186$, while our construction gives $M_4(28)\ge186$.
+Examples~\ref{ex:tie} and~\ref{ex:28} explain and resolve the tie.
+
+\begin{observation}[Maximizing exponent]\label{cor:top}
+Assume Theorem~\ref{thm:main}. If $H(k)\le\ell<H(k+1)$, every
+Borel-fixed ideal maximizing $T$ at length $\ell$ has exponent $k$.
+\end{observation}
+\begin{proof}
+The feasible exponents are $1,\ldots,k$. For each $j<k$ the inequality
+$\ell\ge H(k)\ge H(j+1)$ permits the comparison from $j$ to $j+1$.
+Thus $M_j(\ell)<M_k(\ell)$ for every $j<k$. For $k=1$ only one
+class is feasible.
+\end{proof}
+
+\begin{remark}[Relation to earlier work]\label{rem:context}
+Theorem~\ref{thm:main} addresses the three-variable case of
+Ascott, Rezaee and Zhou \cite[Conjecture~C]{ARZ}. Their
+$T_{\max,m_1}(\ell)$ is $M_m(\ell)$ with $m=m_1$. Rezaee and
+Saberi \cite{ReS} compare lower exponents with the largest feasible
+exponent for certain lengths. Comparing each adjacent pair would
+order all the local maxima. The argument here uses duality in two
+variables, so the proof gives no assertion in higher dimension.
+\end{remark}
+
+Multiplication by $x$ relates maps between successive slices. Solving
+these equations from an end or from the middle gives two upper bounds.
+Padding reduces the comparison to one length per list of widths.
+For $m\ge1000$ we use scalar estimates and $10\,240$ rational tests.
+For $m<1000$ we discard intervals and enumerate the surviving tuples.
+Sections~\ref{sec:lean}--\ref{sec:remaining} describe the formalized
+cases and the remaining steps.
+
+\smallskip
+\noindent\textit{AI and verification disclosure.}
+ChatGPT and Codex generated the manuscript, proof and
+\href{\repo}{verification materials}. No human has audited the
+proof, the code or their correspondence. The proposed proof relies
+on the C++ computation in Section~\ref{sec:certificate}. Lean checks
+the reduction to a finite test. Section~\ref{sec:remaining} explains
+the external assumptions of this hybrid proof.
+
+\Needspace{10\baselineskip}
+\section{Two bounds on each diagonal}\label{sec:diagonals}
+
+To bound the tangent dimension, we first translate first-order
+deformations into linear maps. Slicing by powers of $x$ replaces a three-variable calculation
+by maps between plane modules. Their compatibility along each diagonal
+will allow us to choose where to start the estimate.
+
+\begin{lemma}[First-order deformations]\label{lem:firstorder}
+Let $I\subset R$ have finite colength. Flat deformations over the
+dual numbers $L=\C[\varepsilon]/(\varepsilon^2)$ with special fibre
+$I$ correspond to the elements of $\Hom_R(I,R/I)$.
+\end{lemma}
+\begin{proof}
+Let $\mathcal I\subset R\otimes_\C L$ be a lift of $I$ and put
+$M=(R\otimes_\C L)/\mathcal I$. The quotient $M$ is finite over $L$,
+since lifts of a basis modulo $\varepsilon$ generate by two successive
+reductions. Flatness is equivalent to
+$\ker(\varepsilon:M\to M)=\varepsilon M$. Indeed, tensoring
+$(\varepsilon)\hookrightarrow L$ with $M$ gives necessity. For
+sufficiency, the equality forces every Jordan block of multiplication
+by $\varepsilon$ to have size two, so $M$ is free.
+
+Consequently $\varepsilon g\in\mathcal I$ precisely when $g\in I$
+for $g\in R$. For $f\in I$ choose a lift $f+\varepsilon g\in\mathcal I$.
+The class $\phi(f)=g\bmod I$ is independent of the lift and is
+$R$-linear in $f$. Conversely, given $\phi\in\Hom_R(I,R/I)$, take
+all $f+\varepsilon g$ with $f\in I$ and $g\bmod I=\phi(f)$.
+Linearity and $f\bmod I=0$ make this set an ideal. The preceding
+kernel criterion gives flatness. The constructions are inverse.
+\end{proof}
+
+\begin{example}[Two schemes of length four]\label{ex:fourpoints}
+At a reduced point with maximal ideal $\mathfrak m$, a map to the
+residue field factors through $\mathfrak m/\mathfrak m^2$, of
+dimension three. For a union of disjoint finite schemes the target
+splits by the Chinese remainder theorem. For each summand the
+source ideal localizes to the ideal of the corresponding component,
+since the other component ideals become units. Thus four distinct
+points give $T=4\cdot3=12$.
+
+Now let $\mathfrak m=(x,y,z)$ and $I=\mathfrak m^2$.
+For variables $u,v,w$ with $u\ne v$, the identity
+$v\phi(uw)=u\phi(vw)$ in $R/I$ forces the constant terms of both
+images to vanish. This accounts for all six quadratic generators.
+Conversely, their images can be chosen independently in
+$\mathfrak m/\mathfrak m^2$. In any relation among the generators
+the constant coefficients vanish by independence in degree two,
+and $\mathfrak m$ kills all the chosen images. Hence $T(I)=6\cdot3=18$.
+\end{example}
+
+To count the relations for a general staircase we group standard
+monomials by the exponent of $x$.
+
+\begin{definition}[Plane slices]\label{def:slices}
+Fix $I\in\cB_m(\ell)$ and set $S=\C[y,z]$. For $0\le i\le m$ put
+\[
+ J_i=\{f\in S:x^if\in I\},\qquad A_i=S/J_i,\qquad \ell_i=\dim A_i.
+\]
+Thus $A_m=0$. On $\cA=R/I=\bigoplus_{i<m}x^iA_i$, multiplication
+by $x$ is the sum $X$ of the quotient maps $\pi_i:A_i\to A_{i+1}$.
+The width and column heights of the $i$th slice are
+\[
+ w_i=\min\{b:y^b\in J_i\},\qquad
+ h_i(b)=\min\{a:y^bz^a\in J_i\}.
+\]
+Put $e_i=\ell_i-t(w_i)$ and $p_i(b)=h_i(b)-w_i+b$ for $0\le b\le w_i$.
+For $i<m$ set
+\[
+ K_i=\ker\pi_i,\qquad b_i=\ell_i-\ell_{i+1}-w_i,\qquad
+ a_i=\max\{a\in\mathbb Z_{\ge0}:t(a)\le e_i\}.
+\]
+\end{definition}
+
+\begin{lemma}[Shape of a slice]\label{lem:shape}
+For $0\le i<m$ the heights satisfy
+\[
+ h_i(0)>\cdots>h_i(w_i-1)>0,\qquad
+ h_i(b+1)\ge h_{i+1}(b),\qquad w_i>w_{i+1}.
+\]
+The sequence $p_i$ decreases weakly to zero and has sum $e_i$.
+The kernel $K_i$ consists, as a $\C[z]$-module, of $w_i$ nonempty
+strings of total length $w_i+b_i$. In particular $e_i,b_i\ge0$.
+\end{lemma}
+
+\begin{proof}
+Replacing one $y$ by $z$ in a standard monomial in column $b+1$
+gives $h_i(b)\ge h_i(b+1)+1$ whenever $h_i(b+1)>0$.
+Replacing one $x$ by $y$ in slice $i+1$ gives
+$h_i(b+1)\ge h_{i+1}(b)$. For a nonempty slice $i+1$ take
+$b=w_{i+1}-1$ to see $w_i>w_{i+1}$. The last slice has $w_{m-1}\ge1$.
+Subtracting the heights $w_i-b$ leaves a weakly decreasing list
+ending at zero. The removed heights sum to $t(w_i)$. In column $b<w_i$ the string in $K_i$ has length
+$h_i(b)-h_{i+1}(b)\ge h_i(b)-h_i(b+1)\ge1$.
+\end{proof}
+
+\subsection{The homological identity}
+
+\Needspace{7\baselineskip}
+The slice maps now give a grading of the tangent-space calculation.
+
+\begin{definition}[Diagonals]\label{def:diagonals}
+Write $\eta(I)=(T(I)-3\ell)/2$ for the normalized tangent dimension and set
+\[
+ E_{ij}=\Ext^1_S(A_i,A_j),\qquad E^{(d)}=\bigoplus_{j-i=d}E_{ij},
+ \qquad E=\Ext^1_S(\cA,\cA).
+\]
+Postcomposition with $X$ raises the target index by one. Precomposition
+lowers the source index by one. Set $B=X_*-X^*$ on $E$ and $B_d=B|_{E^{(d)}}:E^{(d)}\to E^{(d+1)}$.
+For $i\le j$ we identify $E_{ij}$ with $\Hom_S(J_i,A_j)$ by applying
+$\Hom_S(-,A_j)$ to $0\to J_i\to S\to A_i\to0$, since $J_i\subseteq J_j$.
+\end{definition}
+
+Duality lets us recover the contribution of the negative diagonals
+from the nonnegative ones.
+
+\begin{lemma}[Plane duality]\label{lem:duality}
+For finite-length $S$-modules $M,N$ the Euler pairing vanishes and
+$\Ext^j_S(M,N)^\vee\cong\Ext^{2-j}_S(N,M)$ for $0\le j\le2$, with postcomposition
+adjoint to precomposition.
+\end{lemma}
+
+\begin{proof}
+We compute both Ext groups using a complex of vector spaces.
+For $a=y,z$ write $a_M,a_N$ for multiplication by $a$.
+Set $V=\Hom_\C(M,N)$ and $\delta_a f=a_N f-f a_M$.
+Consider
+\begin{equation}\label{eq:koszul}
+ V\xrightarrow{(\delta_y,\delta_z)}V^2
+   \xrightarrow{(-\delta_z,\delta_y)}V .
+\end{equation}
+Indeed, on $S\otimes_{\C}M$ the map $y-y_M$ is injective by leading
+terms. Its quotient is $\C[z]\otimes_{\C}M$, on which $z-z_M$ is
+injective by the same argument. The final quotient is $M$. Applying
+$\Hom_S(-,N)$ to this Koszul resolution gives \eqref{eq:koszul},
+which computes $\Ext^\bullet_S(M,N)$ and has zero Euler characteristic.
+
+Pair the outer terms with the reversed Hom spaces by trace and the
+middle terms by $\tr(f_1g_2-f_2g_1)$. Each $\delta$ is the negative
+transpose of its counterpart. In each degree the annihilator of the image of one differential
+is therefore the kernel of the reversed differential. The trace
+pairings are perfect on the cochains, so the induced pairings are
+perfect on cohomology. Cyclicity of trace moves composition from
+one factor to the other, proving the stated adjointness.
+\end{proof}
+
+\begin{lemma}[Diagonal identity]\label{prop:identity}
+For every $I\in\cB_m(\ell)$,
+\begin{equation}\label{eq:diag}
+ \eta(I)=\sum_{i<j}\dim E_{ij}-\sum_{d\ge0}\rk B_d
+     =\sum_{d>0}\dim\ker B_d-\rk B_0 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We first express the tangent dimension in terms of the full
+commutator $B$, then pair opposite diagonals. Applying $\Hom_R(-,\cA)$ to $0\to I\to R\to\cA\to0$ gives
+$T(I)=\dim\Ext^1_R(\cA,\cA)$, since every map $R\to\cA$ vanishes on $I$.
+Consider the exact sequence
+\[
+ 0\longrightarrow R\otimes_S\cA\xrightarrow{x\otimes1-1\otimes X}
+ R\otimes_S\cA\longrightarrow\cA\longrightarrow0 .
+\]
+Leading $x$-powers give injectivity. The cokernel identifies $x$
+with $X$. Since $R$ is free over $S$, inducing a free resolution gives
+$\Ext^j_R(R\otimes_S\cA,\cA)\cong\Ext^j_S(\cA,\cA)$. The two terms
+induce postcomposition and precomposition by $X$, respectively.
+
+The commutator on $\End_S(\cA)$ has kernel $\End_R(\cA)\cong\cA$.
+Its cokernel has the same dimension $\ell$ by rank--nullity.
+Writing $B^{0}$ for this commutator on endomorphisms, the long
+exact sequence contains
+\[
+ 0\longrightarrow\operatorname{coker} B^{0}\longrightarrow
+ \Ext^1_R(\cA,\cA)\longrightarrow\ker B\longrightarrow0 .
+\]
+Hence $T(I)=\ell+\dim E-\rk B$. Lemma~\ref{lem:duality} pairs
+$E^{(d)}$ with $E^{(-d)}$. The adjoint of $B_d$ is $-B_{-d-1}$,
+so the two maps have equal ranks. The Euler identity on $A_i,A_i$
+gives $\dim E_{ii}=2\dim\End_S(A_i)=2\ell_i$. Thus
+\[
+ \dim E=2\ell+2\sum_{i<j}\dim E_{ij},\qquad
+ \rk B=2\sum_{d\ge0}\rk B_d .
+\]
+Substitution gives the first equality in \eqref{eq:diag}.
+Rank--nullity on each positive diagonal gives the second.
+
+\end{proof}
+
+\begin{lemma}[A single pair]\label{lem:pair}
+For $i<j$, put $c_{ij}=\dim S/(J_i:J_j)$. Then
+\begin{equation}\label{eq:pair}
+ \dim E_{ij}=\ell_i+\ell_j-c_{ij}\le(w_i+1)w_j+e_i+e_j .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Evaluation at $1$ gives $\dim\Hom_S(A_i,A_j)=\ell_j$ and
+$\dim\Hom_S(A_j,A_i)=\ell_i-c_{ij}$. Indeed, the image of $1$ in $A_i$ must lie in $(J_i:J_j)/J_i$
+for a map from $A_j$. The Euler identity and duality in
+Lemma~\ref{lem:duality} give $\dim E_{ij}$ as the sum of these two
+Hom dimensions.
+Since $J_i:J_j\subseteq J_i:y^{w_j}$, the triangle of width $w_i-w_j$
+survives in $S/(J_i:J_j)$. Thus $c_{ij}\ge t(w_i-w_j)$.
+Now use $t(a)+t(b)-t(a-b)=(a+1)b$.
+\end{proof}
+
+\subsection{Solving along a diagonal}
+
+To bound a diagonal kernel, we need to count the choices left when one neighbouring component is fixed.
+
+\begin{lemma}[Target and source kernels]\label{lem:kernels}
+On $E_{ij}$, $i<j$, the target projection is $\phi\mapsto\pi_j\phi$
+and the source restriction, for $i>0$, is $\phi\mapsto\phi|_{J_{i-1}}$.
+Their respective kernels satisfy
+\begin{equation}\label{eq:kernels}
+ \begin{aligned}
+ \dim\Hom_S(J_i,K_j)&\le(w_i+1)w_j+(1+a_i)b_j,\\
+ \dim\Hom_S(K_{i-1},A_j)&\le w_{i-1}w_j+a_jb_{i-1}.
+ \end{aligned}
+\end{equation}
+The first bound includes $j=m-1$, where the projection is zero.
+\end{lemma}
+
+\begin{proof}
+The descriptions follow from naturality of the presentations by $S$
+and $J_i/J_{i-1}=K_{i-1}$. Put $\Delta_i(b)=h_i(b)-h_i(b+1)$.
+At most $a_i$ of the drops $\Delta_i(b)$ exceed one, since
+\[
+ e_i=\sum_{b<w_i}(b+1)(\Delta_i(b)-1)
+\]
+and $u$ distinct positive weights have sum at least $t(u)$.
+A monomial of $J_i$ in column $b<w_i$ is divisible by
+$y^bz^{h_i(b)}$, and every column $b\ge w_i$ is covered by $y^{w_i}$.
+Thus for a map $J_i\to K_j$ the images $f_b$ of $y^bz^{h_i(b)}$ satisfy
+$yf_b=z^{\Delta_i(b)}f_{b+1}$. There are at most $w_j+b_j$ initial parameters, then at most
+$w_j$ per unit drop, since the kernel of $z$ has one dimension per
+string. At a larger drop we use $\dim K_j=w_j+b_j$. This gives
+$w_j+b_j+w_iw_j+a_i b_j$ parameters at most.
+
+Filter $K_{i-1}$ by $y$-exponent. The submodules spanned by columns
+of exponent at least $b$ give successive quotients, each a
+$z$-string of length $g$ killed by $y$. The maps from such a quotient into $A_j$ have dimension
+$\sum_{b<w_j}\min(g,\Delta_j(b))\le w_j+(g-1)a_j$, since the monomials killed by $y$
+in column $b$ have $z$-exponents between $h_j(b+1)$ and
+$h_j(b)-1$, and the image of the generator must also be killed by
+$z^g$. For each filtration step, restriction has kernel the maps from
+the corresponding quotient. Summing the bounds over the $w_{i-1}$
+strings and using $\sum(g-1)=b_{i-1}$ gives the source bound.
+\end{proof}
+
+\begin{definition}[Volume and comparison value]\label{def:CF}
+For a list $w=(w_0,\ldots,w_{m-1})$ set
+\[
+ C(w)=\sum_i t(w_i),\qquad F(w)=\sum_{i<j}(w_i+1)w_j .
+\]
+For the widths of $I$ put $E_0=\ell-C(w)=\sum_i e_i$.
+Write $v_+=\max(v,0)$.
+\end{definition}
+
+\Needspace{7\baselineskip}
+We can now leave one pair free and solve in both directions.
+
+\begin{lemma}[Choice of a free pair]\label{prop:free}
+Choose one free pair on each diagonal $j-i=d>0$, ordered by increasing
+$i$. Then $\eta(I)\le F(w)+\sum_{i<j}R_{ij}$, where
+\[
+ R_{ij}=
+ \begin{cases}
+ e_i+e_j &\text{at the free pair},\\
+ \min\{e_i+e_j,(1+a_i)b_j\}&\text{on the left},\\
+ \min\{e_i+e_j,(w_{i-1}-w_i-1)w_j+a_jb_{i-1}\}&\text{on the right}.
+ \end{cases}
+\]
+\end{lemma}
+
+\begin{proof}
+For $\phi_i:J_i\to A_{i+d}$ the equations of $\ker B_d$ are
+\[
+ \pi_{i+d}\phi_i=\phi_{i+1}|_{J_i},\qquad 0\le i<m-d-1 .
+\]
+Start with the image of $\ker B_d$ at the chosen pair and enlarge
+the interval of retained components by one index at a time. For
+a left extension, the difference of two possible new components is
+killed by the target projection. For a right extension, the difference
+vanishes on the preceding source ideal. Thus the dimension gained
+at each extension is at most the relevant kernel bound in
+\eqref{eq:kernels}, and also at most the full dimension in
+\eqref{eq:pair}. Subtract $(w_i+1)w_j$ from these bounds to obtain
+the three displayed costs. Summing and omitting the nonpositive
+term $-\rk B_0$ in \eqref{eq:diag} proves the estimate.
+
+\end{proof}
+
+\begin{lemma}[Solving from the last pair]\label{cor:target}
+For every $I\in\cB_m(\ell)$,
+\begin{equation}\label{eq:target}
+ \eta(I)\le F(w)+(m-1)E_0-
+ \sum_{i<j}\big(e_i+e_j-(1+a_i)b_j\big)_+ .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Choose the last pair on each diagonal in Lemma~\ref{prop:free}.
+There the target kernel is the entire space, so the target estimate
+applies there as well. Summing $e_i+e_j$ gives $(m-1)E_0$.
+\end{proof}
+
+\section{Comparison staircases}\label{sec:comparison}
+
+The diagonal bounds separate the contribution of triangular slices
+from the cost of extra boxes. We now construct an ideal of the next
+exponent and determine which lengths require a strict comparison.
+
+\begin{definition}[Penalty and uniform bound]\label{def:penalty}
+For strictly decreasing positive widths $w$ set
+\[
+ P(w)=\sum_{i<j}\big(t(w_i-w_j)-t(j-i)\big),\qquad
+ U_m(\ell)=(m-1)\ell-h(m).
+\]
+\end{definition}
+
+\begin{lemma}[Penalty identity]\label{lem:penalty}
+For every $I\in\cB_m(\ell)$,
+\begin{equation}\label{eq:penalty}
+ \eta(I)\le F(w)+(m-1)E_0=U_m(\ell)-P(w)\le U_m(\ell).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Apply \eqref{eq:target}. Sum $t(a)+t(b)-t(a-b)=(a+1)b$ over pairs
+of widths and use $\sum_{i<j}t(j-i)=\sum_{b=1}^{m-1}H(b)=h(m)$. Each summand in $P(w)$ is
+nonnegative because $w_i-w_j\ge j-i$.
+\end{proof}
+
+\Needspace{7\baselineskip}
+Triangular slices attain the comparison value at their own volume.
+
+\begin{lemma}[Triangular slices]\label{lem:triangles}
+Every strictly decreasing list of $m$ positive widths defines an ideal
+$I\in\cB_m(C(w))$ with $J_i=(y,z)^{w_i}$ for $i<m$ and $J_m=S$.
+For this ideal $\eta(I)=F(w)$.
+\end{lemma}
+
+\begin{proof}
+Inside a slice, replacing $y$ by $z$ preserves total degree.
+Replacing $x$ by $y$ or $z$ increases plane degree by one and passes
+to a slice at least one unit wider. This proves closure under later
+replacements, and division also preserves the staircase. For $i\le j$ the $w_i+1$ generators of $J_i$
+can be sent arbitrarily to the socle $0:_{A_j}(y,z)$, spanned by the $w_j$ monomials of
+degree $w_j-1$.
+Indeed the relations on $g_b=y^bz^{w_i-b}$ are generated by
+$yg_b=zg_{b+1}$, as one sees by cancelling the lowest $y$-power
+successively. The socle maps exhaust $E_{ij}$ by \eqref{eq:pair} for
+$i<j$ and by $\dim E_{ii}=2t(w_i)$ for $i=j$.
+The target projection kills the socle. The source restriction vanishes
+since $J_{i-1}\subseteq(y,z)J_i$ for $i>0$. Thus $B_d=0$ for $d\ge0$,
+and \eqref{eq:diag} gives the claim.
+\end{proof}
+
+\Needspace{7\baselineskip}
+To reach intermediate lengths we extend a single column.
+
+\begin{lemma}[Padding]\label{lem:padding}
+Extending the pure $z$-column of $I\in\cB_m(\ell)$ by $n\ge0$ boxes
+gives $I'\in\cB_m(\ell+n)$ of the same widths with $\eta(I')\ge \eta(I)$.
+\end{lemma}
+
+\begin{proof}
+Let $z^a$ be the minimal pure $z$-generator. The assertion for
+$n=0$ is equality. For $n>0$ replace $z^a$ by
+$z^a\prod_{j=1}^n(z-j\tau)$ over $\C[\tau]$, keeping every other
+minimal generator. Strong stability gives $xz^{a-1},yz^{a-1}\in I$.
+These monomials are multiples of unchanged generators, so every
+mixed multiple of $z^a$ still vanishes. Division by the new monic
+polynomial leaves a spanning set consisting of the old standard
+monomials and $z^a,\ldots,z^{a+n-1}$.
+
+For $\tau\ne0$ the new ideal vanishes on the original scheme and the
+$n$ points $(0,0,j\tau)$, $1\le j\le n$. These schemes have disjoint
+support. Their union has length $\ell+n$, equal to the size of the
+spanning set. Therefore the fibre equals the union and the spanning
+set is a basis there. A polynomial relation on the spanning set would
+vanish at all nonzero $\tau$, so the family is free over $\C[\tau]$.
+At zero the new standard monomials are precisely the indicated pure
+powers. Closure under division and later replacements persists.
+
+For completeness, in this basis multiplication by each variable has
+polynomial entries. The three-variable Koszul construction of
+Lemma~\ref{lem:duality} applies by eliminating $x,y,z$ successively
+by their monic linear relations. The dimension of the first cohomology
+is the fixed dimension of the middle cochain space minus the ranks
+of the two adjacent maps. Each rank can only drop under specialization,
+by the minor criterion. This cohomology computes the tangent dimension
+as in Lemma~\ref{prop:identity}. Additivity on disjoint supports
+from Example~\ref{ex:fourpoints} gives $T(I')\ge T(I)+3n$, or
+$\eta(I')\ge \eta(I)$.
+\end{proof}
+
+\begin{lemma}[Feasible lengths]\label{cor:feasible}
+The maximum $M_m(\ell)$ exists exactly when $\ell\ge H(m)$.
+For any strictly decreasing positive widths of length $m$ with
+$C(w)\le\ell$ one has $M_m(\ell)\ge3\ell+2F(w)$.
+\end{lemma}
+
+\begin{proof}
+Since $w_i\ge m-i$, necessarily $\ell\ge\sum_{j=1}^m t(j)=H(m)$.
+Apply Lemmas~\ref{lem:triangles} and~\ref{lem:padding}, starting with
+$(m,\ldots,1)$ for existence. For any such widths the resulting ideal has
+$T\ge3\ell+2F(w)$, and finiteness was proved in the introduction.
+\end{proof}
+
+\subsection{Balanced widths}
+
+We next optimise the triangular comparison at fixed total width.
+
+\begin{definition}[Balancing]\label{def:balance}
+Let $\ind_{i<p}$ be one for $i<p$ and zero otherwise.
+For an integer $s\ge t(m)$ write $s=t(m)+m(d-m)+p$ with $d\ge m$ and $0\le p<m$.
+Set
+\[
+ w_i^*=d-i+\ind_{i<p},\qquad C_m(s)=C(w^*),\qquad F_m(s)=F(w^*).
+\]
+For widths $w$ of sum $s$ put $u_i=w_i-(m-i)$, $u_i^*=w_i^*-(m-i)$,
+$Q_j=\sum_{i<j}(u_i-u_i^*)$ and $V=C(w)-C_m(s)$.
+\end{definition}
+
+\begin{lemma}[Extremality and increments]\label{lem:balance}
+At fixed sum, $w^*$ minimizes $C$ and maximizes $F$. More precisely,
+\[
+ V\ge\sum_{j=1}^{m-1}Q_j\ge0,\qquad
+ F_m(s)-F(w)=V+\sum_{j=1}^{m-1}Q_j,\qquad
+ P(w^*)=\frac{p(m-p)(m+2)}2 .
+\]
+The successive differences are
+\begin{equation}\label{eq:increments}
+ \begin{aligned}
+ C_m(s+1)-C_m(s)&=d-p+1,\\
+ F_m(s+1)-F_m(s)&=s-w_p^*+p .
+ \end{aligned}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The weakly decreasing integers $u_i$ have the same sum as the
+$u_i^*$, which differ by at most one. Transferring a unit from a
+largest to a smallest entry when they differ by at least two and
+reordering decreases the sum of squares by twice the difference
+minus two. For a prefix of length $j$ the new sum is the largest
+sum on a $j$-element subset. A subset gaining one must include the
+recipient but omit the donor. Replacing the recipient by the donor
+in the old list gives a strictly larger sum. Thus no prefix sum
+increases. The sum of squares is a nonnegative integer, so iteration
+terminates at $u^*$. Hence $Q_j\ge0$. Summation by parts
+gives
+\[
+ V=\sum_{j=1}^{m-1}Q_j+
+ \frac12\sum_i\big(u_i^2-(u_i^*)^2\big).
+\]
+Expand $F(w)=\tfrac12(s^2-\sum_iw_i^2)+\sum_i i w_i$ for the
+second identity. Each pair across the step at $p$ contributes $j-i+1$ to $P(w^*)$.
+There are $p(m-p)$ crossing pairs, with average $j-i=m/2$
+when $p>0$. If $p=0$ there are no crossing pairs. This proves the
+penalty formula. The next list increases only $w_p^*$, including
+when $p=m-1$ and the next remainder is zero. The cost in volume
+is $w_p^*+1$ and the gain in $F$ is
+$\sum_{i<p}(w_i^*+1)+\sum_{j>p}w_j^*$. These are \eqref{eq:increments}.
+\end{proof}
+
+\begin{lemma}[Adding a slice]\label{lem:add}
+Write $r=m+1$. For $v\ge t(r)-1$ one has $C_r(v+1)\le C_m(v)+1$.
+For $v\ge t(r)$ one also has $F_r(v)>F_m(v)$.
+\end{lemma}
+
+\begin{proof}
+Since $v\ge t(r)-1=t(m)+m$, the last balanced $m$-width
+is at least two. Append a one and use
+Lemma~\ref{lem:balance} for the first assertion. For the second, first
+shorten the last width if it is at least three. If it is two, then
+$d=m+1$ and $p>0$, so shorten width $p-1$ instead. Append a one.
+The widths remain strictly decreasing. If index $j$ was shortened,
+the gain in $F$ is $(v-1)+m-(v-w_j^*+j)=m-1+w_j^*-j>0$.
+Maximizing over all $r$ widths of sum $v$ preserves this strict gain.
+\end{proof}
+
+\subsection{Reduction to block endpoints}
+
+\Needspace{7\baselineskip}
+The comparison widths remain fixed over a block of consecutive lengths.
+
+\begin{definition}[Comparison block]\label{def:block}
+Let $r=m+1$. For $\ell\ge H(r)$ choose $s'$ maximal with
+$C_r(s')\le\ell$ and write $s'=t(r)+r(D-r)+q$ with $0\le q<r$.
+The block of $s'$ consists of the integers from $C_r(s')$ to
+$C_r(s'+1)-1=C_r(s')+D-q$. The widths in this block are $v_i=D-i+\ind_{i<q}$ for $0\le i<r$.
+Only the number of added pure powers changes inside the block.
+A \emph{failure} at the endpoint is an ideal $I\in\cB_m(\ell)$ with
+$\ell=C_r(s')+D-q$ and $\eta(I)\ge F_r(s')$.
+\end{definition}
+
+\begin{lemma}[Endpoint test]\label{prop:endpoint}
+Theorem~\ref{thm:comparison} follows if there is no failure at any
+endpoint. Every failure satisfies
+\begin{equation}\label{eq:gap}
+ \begin{aligned}
+ P(w)+\sum_{i<j}\big(e_i+e_j-(1+a_i)b_j\big)_+
+ &\le G:=U_m(\ell)-F_r(s')\\
+ &=\frac{q(r-q)(r+2)}2+m(D-q)-\big(\ell-H(m)\big) .
+ \end{aligned}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The cyclic increases in Theorem~\ref{thm:comparison} produce the
+balanced widths by \eqref{eq:increments}. Lemma~\ref{cor:feasible}
+proves the right inequality throughout the block. If an ideal violates
+the left inequality, its normalized dimension is at least $F_r(s')$.
+Padding to the endpoint preserves this inequality by
+Lemma~\ref{lem:padding}. Thus it suffices to exclude endpoint failures.
+
+At a failure combine $\eta(I)\ge F_r(s')$ with \eqref{eq:target}
+and \eqref{eq:penalty}. This bounds the total loss by
+$G=U_m(\ell)-F_r(s')$. Applying the penalty identity to the
+triangular comparison at volume $\ell-(D-q)$ gives
+\[
+ F_r(s')=m(\ell-D+q)-h(r)-q(r-q)(r+2)/2 .
+\]
+Subtract from $U_m(\ell)$ and use $h(r)-h(m)=H(m)$ for \eqref{eq:gap}.
+\end{proof}
+
+\begin{lemma}[Finite range of block parameters]\label{cor:D}
+Every failure satisfies $G\ge0$ and $D<4r$.
+\end{lemma}
+
+\begin{proof}
+The left side of \eqref{eq:gap} is nonnegative. Each comparison width
+is at least $D-r+1$, so
+\[
+ \frac r2(D-r+1)^2\le\ell\le H(m)+r^2(r+2)/8+mD .
+\]
+At $D=4r$ the lower bound minus the upper bound is
+$r(101r^2-30r+112)/24>0$. Increasing $D$ by one increases the
+difference by $r(D-r+3/2)-m>0$ for $D\ge4r$. Thus $D<4r$.
+\end{proof}
+
+\begin{example}[A tie at length $28$]\label{ex:tie}
+For $m=3$ and $\ell=28$, the comparison widths are $(5,3,2,1)$.
+Their volume is $25$, the next volume is $29$, and $F=51=U_3(28)$.
+The upper bound for $M_3(28)$ and the lower bound for $M_4(28)$
+are both $186$.
+If an exponent-three ideal reached $186$, then $G=0$ in
+\eqref{eq:gap} would force every loss to vanish.
+Lemma~\ref{lem:rigid} will exclude equality for exponent three.
+\end{example}
+
+\Needspace{7\baselineskip}
+The endpoint test also restricts the total width of a possible competitor.
+
+\begin{lemma}[Necessary inequalities]\label{lem:necessary}
+At a failure put $s=\sum_i w_i=t(m)+mc+p$, where $c=d-m$ and $0\le p<m$.
+The quantities
+\[
+ \nu=s'-s,\qquad A=\ell-C_m(s)=E_0+V,\qquad K=F_r(s')-F_m(s)
+\]
+are positive integers. They satisfy
+\begin{equation}\label{eq:necessary}
+ \begin{aligned}
+ K&=(m-1)A+P(w^*)-G\le(m-1)A,\\
+ 0\le V&\le\min\{A,(G-P(w^*))/m\},\\
+ K&\ge \nu\,m(m-1)/2,\qquad K\ge(m-2)A/2 .
+ \end{aligned}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:add},
+$\ell=C_r(s'+1)-1\le C_m(s')$. Thus $s\le s'$ and $A\ge0$.
+If $A=0$, then $E_0=V=0$, so
+$\eta(I)\le F_m(s)\le F_m(s')<F_r(s')$, a contradiction.
+This also excludes $s=s'$. The last strict comparison gives $K>0$.
+
+By \eqref{eq:penalty} and Lemma~\ref{lem:balance},
+$P(w)-P(w^*)=mV+\sum_jQ_j$. Substitute in \eqref{eq:gap} to obtain
+the bound on $V$, since $Q_j\ge0$ and $E_0\ge0$.
+Also $F_m(s)=U_m(\ell)-(m-1)A-P(w^*)$, proving the formula
+for $K$. Since $P(w^*)\le G$, this gives $K\le(m-1)A$ and
+rules out $m=1$. For the last line,
+substitute $s=md-m(m-1)/2+p$ into \eqref{eq:increments}.
+With $\Delta$ denoting the forward difference, we obtain
+\[
+ \begin{aligned}
+ \Delta F_m&=(m-1)(d-m/2)+3p\ge m(m-1)/2,\\
+ 2\Delta F_m-(m-2)\Delta C_m&=m(d-m)+2+(m+4)p>0.
+ \end{aligned}
+\]
+Sum from $s$ to $s'-1$ and use
+$C_m(s')-C_m(s)\ge A$ and $F_r(s')>F_m(s')$.
+\end{proof}
+
+\section{Weighted bounds for the excess}\label{sec:weights}
+
+At an endpoint the penalty alone can leave a tie, as at length $28$.
+We exploit both bounds on each pair by varying their weights along
+a diagonal. The aim is an upper bound for the gain $K$ that a failure
+would require.
+
+\begin{definition}[Weights]\label{not:weights}
+In this section assume a failure as in Definition~\ref{def:block}.
+Put $g_i=u_{i-1}-u_i$ for $1\le i<m$ and $d_i=\min(i,m-i)$ for $0\le i\le m$.
+Define
+\[
+ J=\sum_{i=1}^{m-1}i(m-i)g_i,\qquad
+ f_j=t(w_j-1)-t(w_{j+1})\quad(0\le j<m).
+\]
+Use $w_m=e_m=0$ and set
+\[
+ B(w)=\sum_{j=0}^{m-1}(j+1)f_j,\qquad B_*=B(w^*),\qquad
+ \midB=(1+2u_0/m)J,\qquad \gamma=(9/2)^{1/3}.
+\]
+\end{definition}
+
+\begin{lemma}[Variation of the widths]\label{lem:variation}
+One has
+\begin{equation}\label{eq:variation}
+ J\le 2G/(m+2),\qquad mu_0\le s-t(m)+J .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Sum the differences to get $J=\sum_{i<j}(u_i-u_j)$. Expanding the
+penalty gives a linear part
+$\sum_{a<b}(b-a+1/2)(u_a-u_b)$. The gap $g_i$ occurs for
+$a<i\le b$, hence in $i(m-i)$ pairs of mean distance $m/2$.
+Including the quadratic terms gives
+\[
+ P(w)=\frac{m+1}{2}J+\frac12\sum_{i<j}(u_i-u_j)^2
+ \ge\frac{m+2}{2}J,
+\]
+since each difference is a nonnegative integer. Apply \eqref{eq:gap}.
+The second inequality follows from $\sum_j(u_0-u_j)\le J$.
+\end{proof}
+
+\begin{lemma}[Weighted kernel sums]\label{lem:weights}
+The identity $b_j=e_j-e_{j+1}+f_j$ gives
+\begin{equation}\label{eq:linearweights}
+ \begin{aligned}
+ \sum_{j=0}^{m-1}(j+1)b_j&=E_0+B(w),\\
+ B(w)&=C(w)-\sum_i(i+1)w_i=B_*+V+\sum_j Q_j\le B_*+2V,\\
+ B_*&=m t(c)+p(m+c+1-p).
+ \end{aligned}
+\end{equation}
+For weights vanishing at both ends,
+\begin{equation}\label{eq:midweights}
+ \sum_{j=0}^{m-1}d_{j+1}b_j\le E_0+\midB,\qquad
+ \sum_{i=1}^{m-1}d_i g_iw_i\le\midB .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Substitution in $b_j=\ell_j-\ell_{j+1}-w_j$ gives the stated identity
+because $t(w_j)-w_j=t(w_j-1)$. Under weights $j+1$, the differences
+of the $e_j$ sum to $E_0$ and the differences of $t(w_j)$ sum to
+$C(w)$. Moreover $\sum_i(i+1)(w_i-w_i^*)=-\sum_j Q_j$ by
+summation by parts. Since $\sum_jQ_j\le V$ by
+Lemma~\ref{lem:balance}, this proves the estimate for $B(w)$.
+For $w^*$ the terminal contribution is $mt(c)$ and the step at $p$
+contributes $p(m+c+1-p)$.
+
+The weights $d_i$ increase by at most one per step, so the differences
+$e_j-e_{j+1}$ contribute at most $E_0$. For $1\le i<m$,
+\[
+ g_i w_i\le f_{i-1}=g_i\big(w_i+(g_i+1)/2\big)
+       \le g_i(m-i+u_0).
+\]
+For $g_i>0$ the last inequality uses $(g_i+1)/2\le g_i$.
+Multiplying by $d_i$ and using $d_i\le i$ on the term $m-i$ and
+$d_i\le2i(m-i)/m$ on $u_0$ bounds the sum by $(1+2u_0/m)J$.
+The terminal contribution has weight $d_m=0$, proving both claims.
+\end{proof}
+
+\begin{lemma}[Choice of weights]\label{lem:lambda}
+For $x>0$ and integers $j\ge0$ let $\lambda_j=(1-\sqrt{j/x})_+$. Then
+\[
+ i\lambda_i+\sum_{j>i}\lambda_j\le\sum_{j\ge1}\lambda_j\le x/3,
+ \qquad (1-\lambda_j)\sqrt j\le j/\sqrt x .
+\]
+For $E,L>0$ one has
+\[
+ \min_{x>0}\left(\frac{xE}3+\sqrt{2E/x}\,L\right)
+    =\gamma(EL)^{2/3}.
+\]
+\end{lemma}
+
+\begin{proof}
+Since $\lambda_j$ decreases, $i\lambda_i\le\sum_{j=1}^i\lambda_j$ and the decreasing
+function bounds its right-endpoint sum by $\int_0^x(1-\sqrt{v/x})\,dv=x/3$. The second estimate uses $1-\lambda_j\le\sqrt{j/x}$.
+The derivative $E/3-L\sqrt{2E}/(2x^{3/2})$ changes from
+negative to positive at $x^{3/2}=3L/\sqrt{2E}$. At that point
+the second summand is twice the first, so the minimum equals
+$xE=\gamma(EL)^{2/3}$.
+\end{proof}
+
+We first apply these weights starting at the target end.
+
+\begin{lemma}[Target projections]\label{prop:target}
+Every failure satisfies
+\begin{equation}\label{eq:weighted}
+ K\le A+B_*+\gamma\,[A(A+B_*)]^{2/3}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We use a convex combination of two costs and then optimize the
+weight parameter $x$. At fixed $j$ the total excess over the triangular terms in
+\eqref{eq:target} is bounded by each of
+\[
+ j e_j+\sum_{i<j}e_i,\qquad (j+\sqrt{2jE_0})b_j .
+\]
+Indeed $\sum_{i<j} a_i\le\sqrt{j\sum_{i<j}a_i^2}\le\sqrt{2jE_0}$
+by Cauchy--Schwarz and $a_i^2\le2t(a_i)\le2e_i$.
+Weight the first by $\lambda_j$ and the second by $1-\lambda_j$.
+By Lemma~\ref{lem:lambda} the coefficient of $e_i$ is
+$i\lambda_i+\sum_{i<j<m}\lambda_j\le x/3$. By \eqref{eq:linearweights} the other terms contribute at most
+$(1+\sqrt{2E_0/x})(E_0+B(w))$. For $E_0>0$ use
+Lemma~\ref{lem:lambda} with $E=E_0$ and $L=E_0+B(w)$ to obtain
+\[
+ \eta(I)-F(w)\le E_0+B(w)+\gamma\,[E_0(E_0+B(w))]^{2/3}.
+\]
+When $E_0=0$ this follows directly from \eqref{eq:target}.
+Use $K\le \eta(I)-F_m(s)$, subtract $F_m(s)-F(w)\ge V$ and apply
+\eqref{eq:linearweights} together with
+$E_0=A-V$. The linear contribution is at most $A+B_*$
+and the product under the fractional power satisfies
+\[
+ E_0(E_0+B(w))\le(A-V)(A+B_*+V)=A(A+B_*)-V(B_*+V).
+\]
+Dropping the nonnegative loss proves \eqref{eq:weighted}.
+\end{proof}
+
+For a second estimate we leave a pair near the middle free.
+
+\begin{lemma}[Solving from the middle]\label{prop:middle}
+Every failure satisfies
+\begin{equation}\label{eq:middle}
+ K\le 3A+2\midB+2\gamma\,[A(A+\midB)]^{2/3}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We bound the free pairs separately, then combine the left and
+right kernel costs with the weights of Lemma~\ref{lem:lambda}.
+On each positive diagonal choose the free pair with
+$i+j\in\{m-2,m-1\}$. There is exactly one, since the sum runs from
+$j-i$ to $2m-2-(j-i)$ in steps of two. Each index occurs in at most
+two free pairs, so their total excess is at most $2E_0$.
+
+On the left, at fixed $j$ there are at most $d_{j+1}$ pairs, since
+$i<j$ and $i+j\le m-2$. On the right, at fixed $i$ there are at most
+$d_i$ pairs, since $i<j$ and $i+j\ge m$. By Lemma~\ref{prop:free}
+and Cauchy--Schwarz, the respective groups cost at most
+\[
+ (d_{j+1}+\sqrt{2d_{j+1}E_0})b_j,\qquad
+ d_i g_i w_i+\sqrt{2d_iE_0}\,b_{i-1}.
+\]
+Weight $e_i+e_j$ by $\lambda_{d_{j+1}}$ on the left and by
+$\lambda_{d_i}$ on the right. By \eqref{eq:midweights} the complementary
+weights on the displayed bounds contribute at most
+\[
+ E_0+2\midB+2\sqrt{2E_0/x}(E_0+\midB).
+\]
+
+For $k<m/2$ the coefficient of $e_k$ in the weighted sums of $e_i+e_j$
+is at most
+\[
+ 2\sum_{v\ge k+1}\lambda_v+2k\lambda_k\le2\sum_{v\ge1}\lambda_v .
+\]
+Indeed, for $i=k$ on the left one has $k<j\le m-2-k$, and each weight
+index occurs at most twice. The case $j=k$ on the right would
+require $i\ge m-k>k$, which is impossible. For $j=k$ on the left or $i=k$ on the
+right there are at most $k$ terms each, with weights at most $\lambda_k$.
+For $k\ge m/2$ put $h=m-k$. The corresponding bound is
+\[
+ 2\sum_{v\ge h}\lambda_v+(h-1)\lambda_h+(h-1)\lambda_{h-1}
+ \le2\sum_{v\ge1}\lambda_v .
+\]
+Here the sum comes from $j=k$ on the right, where $h\le i<k$.
+There is no left pair with $i=k$ since $i+j\le m-2$.
+On the right with $i=k$ there are at most $h-1$ partners with
+weight $\lambda_h$. On the left with $j=k$ we have $i\le h-2$
+and weight $\lambda_{h-1}$. For $h=1$ both counts are zero.
+For $h>1$ each of the last two products is at most
+$\sum_{v=1}^{h-1}\lambda_v$ by monotonicity.
+Thus the weighted sums cost at most $2xE_0/3$.
+Adding the free pairs gives a constant term $3E_0+2\midB$.
+If $E_0>0$, twice the minimum in Lemma~\ref{lem:lambda}, with
+$E=E_0$ and $L=E_0+\midB$, bounds the remaining terms.
+Since $K\le \eta(I)-F_m(s)\le \eta(I)-F(w)$ and $E_0\le A$, we obtain
+\eqref{eq:middle}. If $E_0=0$, \eqref{eq:target} gives $K\le0$.
+\end{proof}
+
+When $c=1$, a long constant interval gives a sharper choice of free pair.
+
+\begin{lemma}[A constant interval for $u$]\label{lem:plateau}
+Suppose $c=1$ and $a$ is an integer with $a\ge\lfloor2V/(m-p)\rfloor$.
+Then $u_i=1$ for $p+a\le i<m-a$.
+\end{lemma}
+
+\begin{proof}
+On $[p,m]$ the piecewise linear interpolation of $Q_j$ is nonnegative
+and concave, with nonincreasing integer slopes $u_i-1$. The chords
+from a maximum to the endpoints give
+\[
+ \frac{m-p}{2}\max_{p\le j\le m}Q_j
+ \le\frac{Q_p+Q_m}{2}+\sum_{p<j<m}Q_j\le V .
+\]
+Each positive slope increases the height by at least one, and each
+negative slope decreases it by at least one. There are at most $a$
+of each, proving the claim.
+\end{proof}
+
+\begin{lemma}[Target coefficient]\label{lem:rho}
+For $1\le j<m$ one has
+\[
+ \sum_{i<j}(1+a_i)\le \rho_j(A):=\frac j2+\sqrt{2jA+j^2/4}.
+\]
+\end{lemma}
+
+\begin{proof}
+Write $S_j=\sum_{i<j}a_i$. Then
+$S_j^2/j+S_j\le2\sum_{i<j}t(a_i)\le2A$ by Cauchy--Schwarz.
+Solve for $j+S_j$.
+\end{proof}
+
+\begin{lemma}[A bound for $c=1$]\label{prop:last}
+Suppose $c=1$ and $a\ge\lfloor2V/(m-p)\rfloor$ is an integer.
+For $1\le k<m-a$ with $k\ge p+a$, put
+$n=k-p-a+1$ and $\rho=\rho_{m-1}(A)$. Then
+\begin{equation}\label{eq:last}
+ K\le(k-1)A+(\rho-k+1)A/n+\rho(a+1).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Choose the last pair on each diagonal as in Lemma~\ref{cor:target}.
+For $j<k$ use $e_i+e_j$ in Lemma~\ref{prop:free}.
+The pairs among $0,\ldots,k-1$ therefore cost at most
+$(k-1)\sum_{i<k}e_i\le(k-1)(A-e_k)$.
+For $j\ge k$ use the target bound and Lemma~\ref{lem:rho}.
+On the interval in Lemma~\ref{lem:plateau}, $e_i$ is nonincreasing
+because $f_i=0$ between consecutive indices there. Hence $ne_k\le A$.
+Also $\sum_{j\ge k}f_j\le a+1$. Indeed, either $u$ stays one, giving
+only the terminal contribution one, or it drops to zero at $i\ge m-a$,
+at cost $m-i+1$. Telescoping the $b_j$ now gives
+\[
+ K\le(k-1)(A-e_k)+\rho(e_k+a+1).
+\]
+Use $e_k\le A/n$ and $\rho\ge m-1$.
+\end{proof}
+
+\section{Exponents \texorpdfstring{$m\ge1000$}{at least 1000}}\label{sec:large}
+
+For large $m$ we can compare the estimates on a common scale.
+The excess volume $A$ determines which estimate is useful.
+When $A$ is small, the location of the step in the balanced widths
+also matters.
+
+\begin{definition}[Normalization]\label{not:normalized}
+Throughout this section suppose that a failure occurs with $m\ge1000$.
+Set $a=A/m$ and $x=A/m^3$. All terminating decimals denote rational
+numbers. In particular $\gamma<1.651$.
+\end{definition}
+
+\begin{lemma}[Bounds on the parameters]\label{lem:parameters}
+At such a failure,
+\begin{equation}\label{eq:parameters}
+ 0\le G,\qquad G+\ell-H(m)<0.127m^3,\qquad
+ D<1.22m,\qquad c<0.22m .
+\end{equation}
+Moreover $\midB\le0.50m^2$, $B_*\le0.025m^3$, $0<x<0.127$ and
+\begin{equation}\label{eq:largeLower}
+ \frac K{mA}\ge\max\{0.499,\ 0.999-0.127/(mx)\}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:gap} and $D<4r$,
+$G+\ell-H(m)\le r^2(r+2)/8+4mr<0.13m^3$.
+Indeed, dividing by $m^3$ gives an upper bound
+$1.001^2\cdot1.003/8+4\cdot1.001/1000$.
+The $m$ consecutive widths starting at $m+b$ have volume
+$H(m)+mb(m+b+2)/2$. Both $b=D-m$ and $b=c$ give volumes at most
+$\ell$, by comparison with $C_r(s')$ and $C_m(s)$, respectively.
+If $b\ge0.22m$, the increase in volume is at least
+$(0.22)(1.22)m^3/2=0.1342m^3$, exceeding $0.13m^3$.
+Thus both $D-m$ and $c$ are less than $0.22m$. Substituting $D<1.22m$ into \eqref{eq:gap}
+changes the upper bound on the ratio to
+$1.001^2\cdot1.003/8+1.22/1000<0.127$.
+
+By \eqref{eq:variation}, $J\le0.254m^2$ and
+$u_0\le c+p/m+J/m\le0.475m$. Hence $\midB\le0.50m^2$.
+Equation~\eqref{eq:linearweights} gives
+$B_*\le m t(c+1)+m^2/4\le0.025m^3$.
+Finally $0<A\le\ell-H(m)$, and \eqref{eq:necessary} gives
+$K\ge\max\{(m-2)A/2,(m-1)A-G\}$. Divide by $mA$.
+\end{proof}
+
+\begin{lemma}[Large excess volume]\label{prop:bigA}
+There is no failure with $A\ge160m$.
+\end{lemma}
+
+\begin{proof}
+For $0.02\le x\le0.127$, \eqref{eq:weighted} gives
+\[
+ \frac K{mA}\le0.001(1+0.025/x)
+     +1.651\left(x+0.05+0.025^2/x\right)^{1/3}<0.94 .
+\]
+Use the left endpoint in the first term and the larger endpoint value
+of the convex expression under the cube root. On this interval \eqref{eq:largeLower} gives at least
+$0.999-0.127/20>0.99$, a contradiction.
+
+For $160/m^2\le x\le0.02$, \eqref{eq:middle} gives
+\[
+ \frac K{mA}\le0.003+\frac1{m^2x}
+       +3.302\left(x+1/m+1/(4m^2x)\right)^{1/3}.
+\]
+At the moving left endpoint the expression under the cube root is
+$160/m^2+1/m+1/640$. For each row below, $1/(m^2x)$ is largest at the left endpoint
+and the radicand is convex in $x$. At a fixed endpoint both expressions
+decrease with $m$, and at the moving endpoint the first is $1/160$
+while the radicand decreases. We can therefore use $m=1000$ in these
+upper estimates. The lower estimates use the left endpoint in
+\eqref{eq:largeLower}, or its constant term $0.499$.
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Range of $x$ & Upper bound for $K/(mA)$ & Lower bound from \eqref{eq:largeLower}\\
+\midrule
+$[160/m^2,0.0015]$ & $0.471$ & $0.499$\\
+$[0.0015,0.005]$ & $0.606$ & $0.914$\\
+$[0.005,0.02]$ & $0.915$ & $0.973$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each upper bound is strictly below the corresponding lower bound.
+\end{proof}
+
+It remains to control $A<160m$. We retain $B_*$ in the target estimate and use the uniform bound
+on $\midB$ for the middle estimate.
+
+\begin{lemma}[Small excess volume]\label{lem:fg}
+Suppose $A<160m$ and $B_*\le\beta m^2$. Then
+\begin{equation}\label{eq:fg}
+ \begin{aligned}
+ K/m^2&\le f_\beta(a):=a/1000+\beta+
+       \gamma\,[a(a/1000+\beta)]^{2/3},\\
+ K/m^2&\le g(a):=3a/1000+1+
+       2\gamma\,[a(a/1000+1/2)]^{2/3}.
+ \end{aligned}
+\end{equation}
+Both functions increase on $[0,160]$, and $K/m^2\ge0.499\max(\nu,a)$.
+\end{lemma}
+
+\begin{proof}
+Divide \eqref{eq:weighted} and \eqref{eq:middle} by $m^2$ and apply
+Lemma~\ref{lem:parameters}. Monotonicity follows term by term.
+For the lower bound divide the last line of \eqref{eq:necessary} by $m^2$.
+\end{proof}
+
+\begin{lemma}[Appending a width]\label{lem:append}
+If $c\ge2$, then $A\ge t(c)$, $\nu\ge c$ and
+\begin{equation}\label{eq:append}
+ K/m^2\ge0.499\max\{\nu,a+c-1.22\}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+If $A<t(c)$, take $b$ maximal with $t(b)\le A$. Then $1\le b<c$,
+and the last balanced $m$-width is $c+1$. Appending $b$ gives volume
+at most $\ell$, so $s+b\le s'$. The gain in $F$ is
+$b(s+m)>(m-1)A$. Indeed $A\le t(b+1)-1=b(b+3)/2$
+and $s+m=m(m+3)/2+mc+p>(m-1)(b+3)/2$ because $c>b$.
+Balancing can only increase $F$, contradicting \eqref{eq:necessary}.
+
+We may therefore append $c$, giving $\nu\ge c$ and
+$C_r(s+c)\le C_m(s)+t(c)$. From $s+c$ to $s'$, each increment
+of $F_r$ is at least $(m-1)/2$ times that of $C_r$, by
+\eqref{eq:increments}. Since $C_r(s')\ge\ell-D$,
+\[
+ K\ge c(s+m)+\frac{m-1}{2}\big(A-t(c)-D\big).
+\]
+Expanding $s$ gives
+\[
+ 2c(s+m)-(m-1)(cm+t(c))=
+ \tfrac c2(3cm+c+4p+7m+5)>0 .
+\]
+Consequently $K\ge(m-1)(A+cm-D)/2$. Divide by $m^2$, use
+$D<1.22m$ and combine with the lower bound in $\nu$ from
+\eqref{eq:necessary} to get \eqref{eq:append}.
+\end{proof}
+
+\Needspace{7\baselineskip}
+The following finite tests compare the resulting scalar bounds.
+
+\begin{observation}[Normalized intervals]\label{comp:normalized}
+For each row below and every $0\le j\le2559$ one has
+\[
+ U((j+1)/16)<0.499\max\{\nu_0,j/16+c_0-1.22\}.
+\]
+\begin{center}\small
+\begin{tabular}{@{}lrrcl@{}}
+\toprule
+Range & $c_0$ & $\nu_0$ & $\beta$ & $U$\\
+\midrule
+$c=2$, $\nu\ge3$ & 2 & 3 & $0.256$ & $f_\beta$\\
+$3\le c\le10$ & 3 & 3 & $0.316$ & $f_\beta$\\
+$11\le c\le30$ & 11 & 11 & $0.746$ & $f_\beta$\\
+$c\ge31$ & 31 & 31 & --- & $g$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{observation}
+
+\begin{proof}
+For the first three rows use $\beta=1/4+t(c_{\max}+1)/1000$.
+At $u=(j+1)/16$, subtract the linear part of $U(u)$ from the right
+side of the inequality and call the result $R$. The routine
+\texttt{normalized\_boxes} checks $R>0$ and, respectively,
+\[
+ R^3>\tfrac92[u(u/1000+\beta)]^2
+ \quad\text{or}\quad R^3>36[u(u/1000+1/2)]^2 .
+\]
+For an integer check put $S_0=400\,000$, $R_0=S_0R$ and
+$W_0=S_0(u/1000+\beta)$, with $\beta=1/2$ in the last row.
+For $j=0,\ldots,2559$ the program checks $R_0>0$ and
+\[
+ 512R_0^3>\alpha(j+1)^2 W_0^2 S_0,\qquad
+ \alpha=9\text{ in the first three rows},\quad
+ \alpha=72\text{ in the last row}.
+\]
+These are the preceding cubed inequalities with denominators cleared.
+All $4\cdot2560=10\,240$ tests pass in the run described in
+Section~\ref{sec:certificate}.
+\end{proof}
+
+\begin{lemma}[Small volume with $c\ge2$]\label{prop:2plus}
+There is no failure with $A<160m$ and $c\ge2$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:append}, $\nu\ge c$. If $c=\nu=2$, appending two
+already gives balanced widths, so $D=m+2$ and $q=p$.
+Hence $A=t(2)+D-p\le m+5$. With $\beta=0.256$,
+\eqref{eq:fg} gives $K/m^2<0.927$, whereas \eqref{eq:append}
+gives $K/m^2\ge0.998$.
+
+Otherwise take the row of Observation~\ref{comp:normalized} containing
+$c,\nu$ and put $j=\lfloor16a\rfloor$. The bound
+$B_*\le m t(c+1)+m^2/4$ justifies the listed choices of $\beta$.
+By monotonicity, \eqref{eq:fg} bounds $K/m^2$ above by $U((j+1)/16)$,
+and \eqref{eq:append} bounds it below by the larger quantity in the
+computation.
+\end{proof}
+
+For $c\le1$ we instead locate the step and use the constant interval.
+
+\begin{lemma}[Location of the step]\label{lem:step}
+If $A<160m$ and $c\le1$, then
+\[
+ a<4,\qquad \nu\le8,\qquad c=1,\qquad
+ 0.1m<p\le m/2+2,\qquad A\le \nu(m-p+2).
+\]
+\end{lemma}
+
+\begin{proof}
+Since $c\le1$, \eqref{eq:linearweights} gives
+$B_*\le m^2/4+3m\le0.253m^2$. We first show $a<4$.
+For $\beta=0.253$ and $4\le a\le160$ use
+\[
+ \frac{f_\beta(a)}a=0.001+\frac{\beta}{a}
+ +\gamma\left(\frac{a}{10^6}+\frac{2\beta}{1000}
+                       +\frac{\beta^2}a\right)^{1/3}.
+\]
+The radicand is convex. Its values at $4$ and $160$ are below
+$0.01652$, so the ratio is less than
+$0.001+0.253/4+1.651(0.01652)^{1/3}<0.49$.
+This contradicts Lemma~\ref{lem:fg}. Hence $a<4$.
+Combining $\nu m(m-1)/2\le K\le(m-1)A$ gives $\nu\le2a\le8$.
+
+If $p/m$ lies outside $(0.1,0.9)$ then $p(m-p)\le0.09m^2$.
+Equation~\eqref{eq:linearweights} gives $B_*\le0.094m^2$.
+For $\beta=0.094$ and $1\le a\le4$ the radicand above is at most
+$0.00903$ by its endpoint values. Thus $f_\beta(a)/a<0.45$.
+For $0<a<1$ we have $f_\beta(a)\le f_\beta(1)<0.45$.
+Both estimates contradict $K/m^2\ge0.499\max(1,a)$.
+Therefore $0.1m<p<0.9m$.
+
+Now $c=0$ would imply $s+\nu=t(m)+p+\nu<t(r)$ since $p+8<m$,
+contrary to $s+\nu=s'$. Hence $c=1$. Since $p+\nu<m$, the next $\nu$
+increments use the same value $d=m+1$ in \eqref{eq:increments}.
+Thus summation gives
+\[
+ \nu m/2\le A\le C_m(s')-C_m(s)\le \nu(m-p+2),
+\]
+where the first bound is \eqref{eq:necessary}. This gives $p\le m/2+2$.
+\end{proof}
+
+\begin{lemma}[Small volume with $c\le1$]\label{prop:01}
+There is no failure with $A<160m$ and $c\le1$.
+\end{lemma}
+
+\begin{proof}
+By $V\le A$ and Lemma~\ref{lem:step},
+$2V/(m-p)\le2\nu+4\nu/(m-p)<2\nu+1$.
+Apply Lemma~\ref{prop:last} with integer parameter $2\nu$ and
+$k=p+2\nu+60$. Its index conditions hold since $p\le m/2+2$,
+$\nu\le8$ and $m\ge1000$. Here $n=61$ and $\rho\le3.38m$ because
+$A<4m$. Thus
+\[
+ \begin{aligned}
+ K&\le(p+2\nu+59)\nu(m-p+2)
+        +3.38m\left(\frac{\nu(m-p+2)}{61}+2\nu+1\right)\\
+  &<0.40\nu m^2 .
+ \end{aligned}
+\]
+Here $p(m-p+2)\le(m+2)^2/4$, $2\nu+59\le75$ and $m\ge1000$.
+Indeed, after division by $\nu m^2$ the right side is at most
+$0.2511+0.07515+3.38(1.002/61+0.003)<0.40$.
+This contradicts $K/(\nu m^2)\ge(m-1)/(2m)$ from \eqref{eq:necessary}.
+\end{proof}
+
+\begin{lemma}[Large exponents]\label{cor:large}
+Theorem~\ref{thm:comparison} holds for $m\ge1000$.
+\end{lemma}
+
+\begin{proof}
+Lemmas~\ref{prop:bigA}, \ref{prop:2plus} and~\ref{prop:01}
+exclude every failure. Apply Lemma~\ref{prop:endpoint}.
+\end{proof}
+
+\section{Finite verification for \texorpdfstring{$1\le m\le999$}{exponents 1 to 999}}\label{sec:finite}
+
+For each remaining exponent, Lemma~\ref{cor:D} leaves finitely
+many comparison blocks. We first discard whole intervals of width
+sums. Only the survivors require a search through individual slices.
+
+\begin{definition}[Block data]\label{def:blockdata}
+For $d\ge m$ and $0\le p<m$ write
+\[
+ L(m,d,p)=H(d)-H(d-m)+p(d+1)-\binom p2 .
+\]
+This is $C_m(t(m)+m(d-m)+p)$, by summing the triangular volumes.
+For $1\le m\le999$, $r=m+1$, $r\le D<4r$ and $0\le q<r$, take
+$s'=t(r)+r(D-r)+q$, $\ell=L(r,D,q)+D-q$ and
+$G=U_m(\ell)-F_r(s')$.
+\end{definition}
+
+\begin{lemma}[Discarding blocks]\label{lem:blocks}
+A failure requires $G\ge0$. For a fixed $m$, the search may stop
+increasing $D$ as soon as
+\[
+ \lfloor(r+2)r^2/8\rfloor+mD-L(r,D,0)+H(m)<0.
+\]
+\end{lemma}
+
+\begin{proof}
+The expression bounds $G$ above by \eqref{eq:gap} for every $q$.
+Increasing $D$ by one increases $L(r,D,0)$ by
+$\sum_{i<r}(D-i+1)\ge2r>m$. Hence the upper bound decreases.
+\end{proof}
+
+\begin{lemma}[Integer bound for the middle estimate]\label{lem:integer}
+For $G\ge0$ put
+\[
+ J_0=\left\lfloor\frac{2G}{m+2}\right\rfloor,\qquad
+ u_{\max}=\left\lfloor\frac{s'-1-t(m)+J_0}{m}\right\rfloor .
+\]
+In \eqref{eq:middle} one may replace $\midB$ by
+$J_0+\lfloor 2u_{\max}J_0/m\rfloor$.
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:variation} and $s\le s'-1$, $J\le J_0$ and
+$u_0\le u_{\max}$. The proof of \eqref{eq:middle} uses $\midB$ only
+to bound $\sum_j d_{j+1}f_j$ and $\sum_i d_i g_i w_i$.
+Both sums are integers, so the common upper bound may be rounded down.
+\end{proof}
+
+\begin{definition}[Intervals of width sums]\label{proc:intervals}
+For each block retained by Lemma~\ref{lem:blocks} start with
+$[t(m),s'-1]$. On an integer subinterval $[i,j]$ use
+\[
+ A_{\max}=\ell-C_m(i),\qquad K_{\min}=F_r(s')-F_m(j).
+\]
+Discard the interval if $A_{\max}\le0$. Otherwise choose an upper bound
+for $B_*$ as follows.
+\begin{enumerate}
+\item If $c$ is constant, evaluate the quadratic in $p$ in
+\eqref{eq:linearweights} at the allowed integer nearest its vertex.
+\item If $c$ varies, set $c_{\max}=\lfloor(j-t(m))/m\rfloor$ and use
+$m t(c_{\max}+1)+\lfloor m^2/4\rfloor$.
+\end{enumerate}
+Apply \eqref{eq:weighted} and \eqref{eq:middle} with these bounds and
+Lemma~\ref{lem:integer}. Discard the interval if either test fails.
+For $i<j$ split a surviving interval at $h=\lfloor(i+j)/2\rfloor$
+and test $[i,h]$ and $[h+1,j]$. For $i=j$ retain the single sum.
+\end{definition}
+
+\begin{lemma}[Validity of the interval test]\label{lem:intervals}
+Every failure survives Definition~\ref{proc:intervals}.
+\end{lemma}
+
+\begin{proof}
+The extrema for $A$ and $K$ follow from \eqref{eq:increments}.
+The first bound for $B_*$ uses concavity and the second follows from
+$p(m-p)\le m^2/4$ and $p(c+1)\le m(c+1)$. Both right sides in
+\eqref{eq:weighted} and \eqref{eq:middle} increase in their arguments.
+Write $B$ for the bound on $B_*$ or $\midB$, as appropriate,
+and $A'=A_{\max}$. The two tests have the following rejection rule.
+\[
+ R>0\quad\text{and}\quad 2R^3>\alpha (A')^2(A'+B)^2 ,
+\]
+where $(R,\alpha)$ is $(K_{\min}-A'-B,9)$ for \eqref{eq:weighted}
+and $(K_{\min}-3A'-2B,72)$ for \eqref{eq:middle}.
+This follows by cubing the positive remainder and using $2\gamma^3=9$.
+Equality passes the test. Each split partitions the integer interval
+and strictly decreases its size. A failure must therefore reach its
+own singleton.
+\end{proof}
+
+For a single surviving width sum we can choose weights separately for each target.
+
+\begin{lemma}[A refined target estimate]\label{lem:short}
+For a surviving $s$ with $P(w^*)\le G$, put
+$v=\min\{A,\lfloor(G-P(w^*))/m\rfloor\}$.
+Let $y\ge0$, $\lambda_0=0$ and $0\le\lambda_j\le1$ satisfy
+\[
+ (1-\lambda_j)\rho_j(A)\le y(j+1)\quad(1\le j<m),\qquad
+ b=\max_{0\le i<m}\left(i\lambda_i+\sum_{j>i}\lambda_j\right).
+\]
+Then a failure requires
+\begin{equation}\label{eq:short}
+ K\le bA+y(A+B_*)+\max(0,y-b-1)v .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+At target $j$, weight the pair costs $e_i+e_j$ by $\lambda_j$.
+Summing gives at most $bE_0$, by the definition of $b$. For the
+complementary weights, Lemma~\ref{lem:rho} bounds the cost by
+$\sum_j(1-\lambda_j)\rho_j(A)b_j\le y\sum_j(j+1)b_j$,
+where the sum begins at $j=1$. Adding the nonnegative $j=0$
+term on the right permits use of \eqref{eq:linearweights}.
+Since $E_0=A-V$, $B(w)\le B_*+2V$ and $F_m(s)-F(w)\ge V$,
+\[
+ K\le b(A-V)+y(A+B_*+V)-V .
+\]
+Maximize the right side over $0\le V\le v$, using \eqref{eq:necessary}.
+\end{proof}
+
+\begin{definition}[Individual width sums]\label{proc:individual}
+Discard $s$ if $P(w^*)>G$. Otherwise take $v$ from
+Lemma~\ref{lem:short}. If $c=1$, test \eqref{eq:last} with
+$a=\lfloor2v/(m-p)\rfloor$ for every admissible $k$.
+For \eqref{eq:short} round $\rho_j(A)$ up to the nearest multiple
+$\rho'_j$ of $1/10\,000$. For each $1\le d<m$ round
+$\rho'_d/(d+1)$ up on the same grid to obtain $y$. Round
+$\max(0,1-y(j+1)/\rho'_j)$ up to obtain $\lambda_j$ for $1\le j<m$.
+Discard $s$ if any necessary inequality fails.
+\end{definition}
+
+\begin{remark}[Rounding]\label{rem:round}
+Since $V\le v$, the chosen $a$ is admissible. Put $Q=10\,000$.
+The program computes
+\[
+ M_j=\left\lceil\frac{jQ+\lceil\sqrt{(8jA+j^2)Q^2}\rceil}{2}\right\rceil,
+ \qquad \rho'_j=M_j/Q .
+\]
+Integer binary search finds the least integer whose square reaches
+the radicand. The coefficient of $\rho$ in \eqref{eq:last} is
+$A/n+a+1>0$, so rounding up preserves necessity. The rounded weights
+satisfy $(1-\lambda_j)\rho_j(A)\le(1-\lambda_j)\rho'_j\le y(j+1)$.
+The implementation skips \eqref{eq:last} for $A>10\,000$ and
+\eqref{eq:short} if $m>100$ or $A>100\,000$.
+A skipped test passes $s$ to the next stage.
+\end{remark}
+
+\Needspace{7\baselineskip}
+To enumerate the last cases we need one more restriction on neighbouring slices.
+
+\begin{lemma}[Adjacent excesses]\label{lem:adjacent}
+For $1\le i<m$ the excesses satisfy
+\[
+ e_i\le\left\lfloor\frac{w_i e_{i-1}}{w_i+1}\right\rfloor+g_i w_i .
+\]
+\end{lemma}
+
+\begin{proof}
+Lemma~\ref{lem:shape} gives $p_{i-1}(b+1)\ge p_i(b)-g_i$ for
+$0\le b<w_i$. Also $p_{i-1}(0)\ge p_i(0)-g_i\ge e_i/w_i-g_i$.
+Adding gives $e_{i-1}\ge(1+1/w_i)e_i-(w_i+1)g_i$.
+Rearrange and use integrality.
+\end{proof}
+
+\begin{definition}[Residual tuples]\label{proc:tuples}
+For every remaining $s$, enumerate all strictly decreasing positive
+lists $w$ of sum $s$ with $C(w)\le\ell$ and $P(w)\le G$.
+For $k$ remaining widths, require at least sum $t(k)$ and volume
+$H(k)$. If their largest entry is $v$, their sum is at most
+$kv-t(k-1)$. Prune a branch when the accumulated penalty exceeds $G$,
+since every summand of $P$ is nonnegative.
+
+For each list enumerate all nonnegative integer $e_i$ of sum
+$\ell-C(w)$ subject to Lemma~\ref{lem:adjacent}.
+Compute $a_i,b_i$ from Definition~\ref{def:slices} and test
+\eqref{eq:gap}. Report an unresolved case if any tuple passes that
+test or if this enumeration is required for $m>30$.
+\end{definition}
+
+\begin{observation}[Finite range]\label{comp:finite}
+For $1\le m\le999$ the recorded run of
+Definitions~\ref{proc:intervals}, \ref{proc:individual}
+and~\ref{proc:tuples} returns no unresolved case.
+Only $126$ width sums require tuple enumeration, all with $m\le25$.
+All $1\,643\,504$ complete tuples violate \eqref{eq:gap}.
+\end{observation}
+\begin{proof}[Computer-assisted verification]
+The outer loop takes $m=1,\ldots,999$, then $D=r,\ldots,4r-1$
+up to the stopping test of Lemma~\ref{lem:blocks}, and finally
+$q=0,\ldots,r-1$. For each nonnegative $G$ the interval recursion
+starts at $[t(m),s'-1]$. Each surviving singleton that passes the
+individual tests increments the enumeration count. The program
+records an unresolved case if $m>30$ there or if the tuple search
+returns a tuple with loss at most $G-P(w)$.
+
+The full run in Section~\ref{sec:certificate} reports $126$
+enumerations and zero unresolved cases. Repeating the run with
+$1\le m\le25$ gives the same $126$ enumerations and $1\,643\,504$
+complete tuples. Since these counts are sums of nonnegative counts
+over exponents, all the tuple searches occurred in the smaller range.
+\end{proof}
+
+\Needspace{7\baselineskip}
+We now combine the tests with the recorded enumeration.
+
+\begin{lemma}[Small exponents]\label{prop:finite}
+Theorem~\ref{thm:comparison} holds for $1\le m\le999$.
+\end{lemma}
+
+\begin{proof}
+Every failure survives the block and interval tests by
+Lemma~\ref{prop:endpoint} and Lemmas~\ref{lem:blocks}
+and~\ref{lem:intervals}. It survives Definition~\ref{proc:individual}
+by \eqref{eq:necessary}, \eqref{eq:last} and \eqref{eq:short}.
+Lemma~\ref{lem:adjacent} places its data among the tuples excluded by
+Observation~\ref{comp:finite}. The enumeration may include tuples
+that do not arise from ideals.
+\end{proof}
+
+\Needspace{4\baselineskip}
+\phantomsection
+\begin{proof}[Proof of Theorem~\ref{thm:comparison}]\label{proof:comparison}
+Lemma~\ref{cor:large} covers $m\ge1000$ and
+Lemma~\ref{prop:finite} covers $1\le m\le999$.
+These ranges exhaust the positive integers.
+\end{proof}
+
+\Needspace{4\baselineskip}
+\phantomsection
+\begin{proof}[Proof of Theorem~\ref{thm:main}]\label{proof:main}
+By Theorem~\ref{thm:comparison}, the same number $3\ell+2F(v)$
+is strictly greater than $M_m(\ell)$ and at most $M_{m+1}(\ell)$.
+\end{proof}
+
+\Needspace{19\baselineskip}
+\section{Reproducing the certificate}\label{sec:certificate}
+
+The computer-assisted steps are Observations~\ref{comp:normalized}
+and~\ref{comp:finite}. To reproduce them, one can check the source
+file, run the tests and compare the counts at every stage.
+
+\begin{remark}[Full run]\label{proc:run}
+Use the file
+\href{\repo/blob/58051cb8f3c380e40758d2da753f95a70bfa4058/certificate/verify_monotonicity.cpp}{\texttt{certificate/verify\_monotonicity.cpp}}
+at revision \texttt{58051cb8f3c3}. The SHA-256 digest of the source is
+\begin{center}\small
+\texttt{ad13611a7c8fa114d0fb0dfa0f01f7a3ec247d513a90d9a57f920ef7aa2f4e3f}.
+\end{center}
+In its directory use a C++17 compiler
+with signed 128-bit integers. The following commands enable checks
+for undefined arithmetic, including signed overflow.
+\begin{verbatim}
+g++ -O3 -std=c++17 -fsanitize=undefined \
+    -fno-sanitize-recover=undefined verify_monotonicity.cpp -o verify
+./verify
+\end{verbatim}
+The default run performs Observations~\ref{comp:normalized}
+and~\ref{comp:finite}. A successful run exits with status zero.
+All comparisons use integer arithmetic.
+\end{remark}
+
+\begin{example}[Restricted run]\label{ex:run}
+The command \texttt{./verify 1 25} restricts the second computation to
+$1\le m\le25$ and retains the normalized tests. This range includes
+every width sum that required tuple enumeration in the full run.
+\end{example}
+
+\begin{remark}[Recorded counts]\label{comp:counts}
+The run with undefined-behaviour checks on 1 January 2027 reproduced
+the recorded output exactly.
+The file \texttt{verified.txt} records the following counts.
+\begin{center}\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+Test & Count\\
+\midrule
+Normalized intervals in \S\ref{sec:large} & 10,240\\
+Length blocks with $G\ge0$ & 47,692,225\\
+Intervals of width sums visited & 1,240,990,505\\
+Discarded by \eqref{eq:weighted} & 477,772,540\\
+Discarded by \eqref{eq:middle} & 125,144,861\\
+Discarded by the balanced penalty & 95,427\\
+Discarded by \eqref{eq:last} & 177,737\\
+Discarded by \eqref{eq:short} & 1,259\\
+Width sums requiring tuple enumeration & 126\\
+Complete tuples tested by \eqref{eq:gap} & 1,643,504\\
+Unresolved & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+The interval count includes internal nodes and leaves.
+\end{remark}
+
+\begin{remark}[Dependence on the code]\label{rem:certificate}
+The finite proof depends on the recorded enumeration and on the
+implementation agreeing with the procedures in \S\ref{sec:finite}.
+The program uses no numerical optimizer, random sampling or
+floating-point comparisons. The scope of the separate Lean verification
+is specified in Sections~\ref{sec:cases}--\ref{sec:remaining}.
+\end{remark}
+
+\Needspace{17\baselineskip}
+\section{A direct count for the comparison ideal}\label{sec:lean}
+
+The lower bound in Theorem~\ref{thm:comparison} also follows by
+writing down independent tangent maps. The direct count is useful for
+formal verification because every map can be specified on monomials.
+Three families of coefficients below the socle account for the terms
+missed by counting socle maps alone.
+
+\begin{definition}[Prolonged staircase]\label{def:prolonged}
+Write $r=m+1\ge2$, $D\ge r$, $0\le q<r$ and $\kappa=D-r$.
+As in Definition~\ref{def:block}, $D,q$ determine the widths.
+Write $s'$ for the sum of the comparison widths. When padding beyond
+the block, we keep this sum fixed even if a larger sum becomes feasible.
+Set
+\[
+ v_i=D-i+\ind_{i<q},\qquad s'=\sum_{i<r}v_i,\qquad
+ C=\sum_{i<r}t(v_i)=H(D)-H(D-r)+q(D+1)-\binom q2 .
+\]
+For any $N\ge0$ let $\ell=C+N$. Define $J$ by declaring
+$x^iy^jz^a$ standard precisely when
+\[
+ i<r,\qquad i+j+a<D+\ind_{i<q}+N\ind_{i+j=0}.
+\]
+The socle of $R/J$ consists of classes killed by $x,y,z$.
+A standard monomial \emph{below the socle} is one whose product
+with $z$ remains standard. A \emph{coefficient at $g$} of a tangent map $J\to R/J$ is the
+coefficient of a specified standard monomial in the image of $g$.
+\end{definition}
+
+\begin{lemma}[Generators and socle]\label{lem:socle}
+The ideal $J$ belongs to $\cB_r(\ell)$. There are $s'+r+1$ minimal
+generators and $s'$ socle monomials. Assigning socle values to minimal
+generators gives $s'(s'+r+1)$ independent tangent maps.
+\end{lemma}
+
+\begin{proof}
+The total degree bound is preserved by division and replacement
+by later variables, since neither operation decreases the threshold
+on the right in Definition~\ref{def:prolonged}. The standard set
+has $r$ triangular slices with $N$ extra boxes in the pure
+$z$-column. The last monomial in each nonempty $z$-column lies in
+the socle. In fact, if multiplication by $x$ or $y$ survived,
+replacing the added variable by $z$ would also survive.
+Every other standard monomial survives multiplication by $z$.
+
+For $i<r$, the first excluded monomial in each column $0\le j\le v_i$
+is minimal, including the one in the empty column $j=v_i$. Indeed,
+division by $z$ when present returns to the staircase. Division by
+$y$ moves to a column at least one unit taller. Division by $x$
+moves to the preceding slice, where the corresponding column is
+also at least one unit taller. At $j=v_i$ the first excluded monomial
+has $z$-exponent zero and these last two arguments still apply.
+All other excluded monomials are multiples of these generators or
+of $x^r$, which is itself minimal. Thus the count is
+$1+\sum_{i<r}(v_i+1)=s'+r+1$.
+Assign arbitrary socle values to these generators and zero to the
+other ideal monomials. This assignment commutes with $x,y,z$, so
+linear extension gives the required maps.
+\end{proof}
+
+\Needspace{7\baselineskip}
+The socle maps leave room for further tangent vectors whose images cross a slice boundary.
+
+\begin{lemma}[Crossing a slice]\label{lem:cross}
+For an integer $t>0$ and a monomial $\mu$, the rule on monomials of $J$
+\[
+ L_{t,\mu}(x^iy^jz^a)=
+ \begin{cases}
+ \mu x^{i-t}y^jz^a\bmod J&i\ge t,\\
+ 0&i<t
+ \end{cases}
+\]
+defines an $R$-linear map $J\to R/J$ if and only if
+$x^{t-1}y^jz^a\in J$ implies $\mu y^jz^a\in J$ for every $j,a\ge0$.
+\end{lemma}
+
+\begin{proof}
+The rule commutes with $y,z$ and with multiplication by $x$ away from
+$i=t-1$. At that index compatibility with $x$ is exactly the stated
+condition.
+\end{proof}
+
+\begin{lemma}[The step at $q$]\label{lem:atstep}
+For $q>0$ there are $t(q)$ maps detected by distinct coefficients
+below the socle at $x^qz^{D-q}$. For $q=0$ the family is empty.
+\end{lemma}
+
+\begin{proof}
+Assume $q>0$. Take $L_{q,\mu}$ for every monomial $\mu$ of degree $q-1$, replacing
+$z^{q-1}$ by $z^{q-1+N}$ if $q>1$. At the crossing,
+$q-1+j+a\ge D+1$. For a pure $z$ output the required degree is
+$D+1+N$. The replacement gives this when $q>1$. When $q=1$ the
+crossing input is itself pure $z$ whenever the output is.
+Lemma~\ref{lem:cross} applies. The images $\mu z^{D-q}$ of $x^qz^{D-q}$
+are distinct standard monomials. Before the pure-power adjustment
+each has degree $D-1$ and $x$-exponent below $q$. Hence multiplication
+by $z$ still gives a standard monomial, including after the adjustment
+in the prolonged column. There are $\binom{q+1}{2}=t(q)$ choices.
+\end{proof}
+
+\begin{lemma}[The prolonged column]\label{lem:column}
+Put $b=D+\ind_{0<q}$ and $H_0=b+N$. The three generators
+\[
+ z^{H_0},\qquad xz^{D+\ind_{1<q}-1},\qquad yz^{b-1}
+\]
+give $3N$ maps detected by distinct coefficients below the socle.
+They vanish on the coefficients selected in Lemma~\ref{lem:atstep}.
+\end{lemma}
+
+\begin{proof}
+For each displayed generator $g$ and $b-1\le u\le H_0-2$, send
+$gz^a$ to $z^{u+a}$ modulo $J$ for $a\ge0$, and all other ideal
+monomials to zero. Both $x$ and $y$ kill the images since $u\ge b-1$ and the
+neighbouring columns have height at most $b-1$.
+A crossing into the second or third column must come from a pure
+$z$-power of exponent at least $H_0$. The $z$-exponent of either
+generator is at most $b-1$, so the prescribed image at the crossing
+vanishes. Compatibility with $z$ follows from minimality of $g$.
+
+For each of the three generators the interval for $u$ has $N$
+integers and is empty if $N=0$. The coefficient of $z^u$ at $g$
+detects exactly the corresponding map within this family.
+The only possible shared generator with Lemma~\ref{lem:atstep} occurs
+at $q=1$, where that lemma selects $z^{D-1}$ and here $u\ge D$.
+\end{proof}
+
+\begin{lemma}[The last power]\label{lem:lastpower}
+There are $\kappa(rD+2q)/2$ maps detected by distinct coefficients below
+the socle at $x^r$. They vanish on the generators used in
+Lemmas~\ref{lem:atstep} and~\ref{lem:column}.
+\end{lemma}
+
+\begin{proof}
+For $0\le n<\kappa$ and $0\le i<r$ take $L_{r,\mu}$ with all monomials $\mu$
+of $x$-exponent $i$ and degree $r+n-1+\ind_{i<q}$.
+Increase the degree of every pure $z$ choice by $N$.
+At a crossing, $r-1+j+a\ge D$. The unadjusted product
+$\mu y^jz^a$ thus has degree at least $D+n+\ind_{i<q}$, which
+reaches the exclusion threshold. For a pure power the adjustment
+adds the required $N$. At $x^r$ each unadjusted image has degree at
+most $D-2+\ind_{i<q}$, leaving a further $z$-step, and for a pure
+power both image degree and threshold increase by $N$. The images at $x^r$ are the distinct $\mu$,
+each below the socle. The rule is zero at smaller $x$-exponents.
+The count is
+\[
+ \sum_{n=0}^{\kappa-1}\sum_{i=0}^{r-1}(r+n-i+\ind_{i<q})
+   =\kappa(rD+2q)/2 .\qedhere
+\]
+\end{proof}
+
+\Needspace{7\baselineskip}
+It remains to check that the four families contribute independently.
+
+\begin{lemma}[Direct comparison bound]\label{p:vectors}
+For the ideal of Definition~\ref{def:prolonged} and every $N\ge0$,
+\begin{equation}\label{eq:vectors}
+ \begin{aligned}
+ T(J)&\ge s'(s'+r+1)+3N+t(q)+\kappa(rD+2q)/2\\
+     &=(2r+1)C+3N-2h(r)-q(r-q)(r+2)\\
+     &=3\ell+2F(v).
+ \end{aligned}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+On the coefficients chosen in Lemmas~\ref{lem:atstep},
+\ref{lem:column} and~\ref{lem:lastpower}, the evaluation matrix of
+the three families is block triangular with identity diagonal blocks.
+The socle maps of Lemma~\ref{lem:socle} vanish on all these coefficients.
+A relation first has zero coefficients on the step maps, then on
+the column maps, then on the maps at $x^r$. Independence of the
+socle assignments kills the remaining coefficients. Thus the counts add.
+
+To check the first equality, put $s'_0=t(r)+r\kappa$ and
+$C_0=H(r)+r\kappa(r+\kappa+2)/2$. At $q=0$ one has
+\[
+ s'_0(s'_0+r+1)+\kappa rD/2
+ = (2r+1)H(r)-2h(r)+(2r+1)r\kappa(r+\kappa+2)/2 .
+\]
+Here the constant term is $t(r)(t(r)+r+1)=(2r+1)H(r)-2h(r)$.
+Since $s'=s'_0+q$ and $C=C_0+q(D+1)-\binom q2$, both expressions
+in the first equality increase by
+$q(2s'_0+r+1+\kappa)+q^2+t(q)$ from their values at zero.
+Finally $F(v)=(r-1)C-h(r)-q(r-q)(r+2)/2$ by
+\eqref{eq:penalty} and Lemma~\ref{lem:balance}. This gives the
+second equality using $\ell=C+N$.
+\end{proof}
+
+\begin{remark}[Range of the construction]\label{rem:anypadding}
+By \eqref{eq:increments}, the ranges $0\le N\le D-q$ partition the
+feasible lengths as $D,q$ vary. Formula~\eqref{eq:vectors} also
+applies past the next block. It gives the lower bound directly over
+$R$, without the flat family of Lemma~\ref{lem:padding}.
+\end{remark}
+
+\section{Rigidity at the uniform bound}\label{sec:rigidity}
+
+An independent upper estimate makes equality restrictive. We bound
+a plane endomorphism by its values on powers of $x$. When the bound
+is nearly attained, these values can be prescribed freely, and the
+staircase must have a particular shape.
+
+\begin{lemma}[Endomorphism bound]\label{lem:end}
+For $I\in\cB_m(\ell)$ put $Z=\End_S(R/I)$. Then
+\[
+ T(I)\le\ell+2\dim Z,\qquad
+ \dim Z\le m\ell-h(m).
+\]
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:duality}, $\dim\Ext^1_S(R/I,R/I)=2\dim Z$.
+The first inequality follows from the proof of
+Lemma~\ref{prop:identity}.
+
+An element $F\in Z$ is determined by the values $F(x^i)$ for $i<m$.
+Each such value has no term of degree less than $i$. Indeed, $y^{w_i}$
+kills $x^i$, whereas its product with any monomial of degree below $i$
+is standard. To see this, start from the standard monomial
+$x^iy^{w_i-1}$, replace one $x$ by $y$, and replace or remove some
+of the remaining factors of $x$. Distinct surviving terms cannot cancel.
+For $i=0$ the degree condition is empty. For every $i<m$ all
+monomials of degree below $i$ are standard, so the ambient space
+spanned by standard monomials of degree at least $i$ has dimension
+$\ell-H(i)$. Evaluation injects $Z$ into the product of these
+ambient spaces. Sum over $i<m$ and use
+$\sum_{i<m}H(i)=h(m)$.
+\end{proof}
+
+\begin{lemma}[Near equality]\label{lem:rigid}
+If $I\in\cB_m(\ell)$, $m\ge2$ and $T(I)>(2m+1)\ell-2h(m)-2$,
+then $I=(x^m)+(x,y,z)^a$ for some $a\ge m$.
+\end{lemma}
+
+\begin{proof}
+If $\dim Z\le m\ell-h(m)-1$, Lemma~\ref{lem:end} would give
+$T(I)\le(2m+1)\ell-2h(m)-2$. Hence $\dim Z=m\ell-h(m)$.
+The evaluation map into the product of the ambient spaces is
+therefore surjective. For each $i<m$ some $F$ sends $x^i$ to $z^i$.
+Thus, for $i<m$,
+\[
+ x^iy^jz^b\in I\quad\Longrightarrow\quad y^jz^{b+i}\in I .
+\]
+If $j>0$, replace one $y$ by $x$ and apply the implication with $i=1$.
+This turns $y^jz^{b+i}$ into $y^{j-1}z^{b+i+1}$ in $I$,
+where $1<m$ permits use of the implication. After $j$ steps
+we have $z^{i+j+b}\in I$. Conversely, a pure $z$-power in $I$
+forces every monomial of the same degree into $I$ by strong stability.
+Take $a$ least with $z^a\in I$. Since all monomials of degree below $m$ are standard, $a\ge m$.
+We have proved that among the monomials with $x$-exponent below
+$m$, precisely those of degree at least $a$ belong to $I$. All
+others with $x$-exponent at least $m$ are multiples of $x^m$.
+\end{proof}
+
+\begin{example}[The tie revisited]\label{ex:28}
+For $m=3$ the lengths of the ideals in Lemma~\ref{lem:rigid} are
+$H(a)-H(a-3)$. Consecutive values at $a=4,5$ are $19$ and $31$.
+Hence $M_3(28)\le184$. Lemma~\ref{p:vectors} with
+$(r,D,q,N)=(4,4,1,3)$ gives $M_4(28)\ge186$.
+This resolves the tie in Example~\ref{ex:tie}.
+\end{example}
+
+\section{The original formal comparisons}\label{sec:cases}
+
+The direct count and the endomorphism bound prove strict comparison
+whenever the lower bound reaches the upper bound, once the rigid
+staircases have been treated separately. We record the ranges in which
+this comparison has been formalized.
+
+\begin{remark}[Formal statements]\label{rem:lean}
+In the Lean project, \texttt{Hilbert.T} is the dimension of
+$\Hom_R(I,R/I)$. The class is defined by strong stability. Feasibility
+and attainment of the maximum are proved.
+The formal parameters $d,k,p$ for the comparison staircase are
+$D,q,N$ here. The declaration \texttt{comparison\_lower} gives \eqref{eq:vectors}
+through the expression $(2r+1)C+3N-2h(r)-q(r-q)(r+2)$.
+The declaration \texttt{near\_equality} is Lemma~\ref{lem:rigid}.
+The formal proof of the bound involving $Z$ uses commutators and trace
+duality directly.
+\end{remark}
+
+\begin{lemma}[First three comparisons]\label{lem:smallm}
+Theorem~\ref{thm:main} holds for $m=1,2,3$.
+\end{lemma}
+
+\begin{proof}
+For $m=1$, Lemma~\ref{lem:end} gives $M_1(\ell)\le3\ell$. The ideal with standard
+monomials $1,x,y,z,\ldots,z^{\ell-3}$ gives at least $3\ell+6$ by
+\eqref{eq:vectors} with $r=D=2$, $q=0$ and $N=\ell-4$.
+The Lean declaration \texttt{first\_gap} gives the weaker gap of three, which also suffices.
+
+For $m=2,3$ take the weaker lower bound $s'(s'+r+1)+3N$ in
+\eqref{eq:vectors}. Its difference from the uniform upper bound
+$(2m+1)\ell-2h(m)$ has slope $3-(2m+1)=-2(m-1)$ in $N$.
+Thus the minimum within a block occurs at $N=D-q$, where substitution
+of $s'$ and $C$ gives
+\[
+ \tfrac12 \kappa r(\kappa+r)+4\kappa+(r+\tfrac12)q^2+
+ (\kappa-r^2+2r-\tfrac32)q-r^2+5r .
+\]
+Increasing $\kappa$ by one adds $r(2\kappa+r+1)/2+4+q>0$.
+At $\kappa=0$ the differences in order of increasing
+$q$ are $6,5,11$ for $r=3$ and $4,-1,3,16$ for $r=4$.
+For $r=4$ the exceptional value $-1$ increases by at least four
+on decreasing $N$ by one and by more than one on increasing $\kappa$.
+The only nonpositive case is $r=D=4$, $q=1$, $N=3$.
+Here the weaker bound already gives $185$, and
+Example~\ref{ex:tie} gives $M_3(28)\le184$.
+\end{proof}
+
+\begin{lemma}[Length threshold]\label{lem:threshold}
+Let $r=m+1$. Strict monotonicity holds if there is an integer $D\ge r$
+such that
+\[
+ \ell\ge H(D)-H(D-r),\qquad 4D(D-r)\ge r^2 .
+\]
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:smallm} assume $m\ge4$.
+Take $D$ maximal with $H(D)-H(D-r)\le\ell$. Then $4\kappa D\ge r^2$
+because $4D(D-r)$ is increasing for $D\ge r$.
+Since $r\ge5$ we have $4(r+1)<r^2$, so $\kappa=D-r\ge2$.
+Maximality places $\ell$ in a block with this value of $D$.
+At the endpoint $N=D-q$, expand $G$ in
+\eqref{eq:gap} to obtain
+\[
+ \begin{aligned}
+ 8G+(r+1)(2q-r+3)^2+r(4\kappa D-r^2)
+   &=-8(\kappa-2)q-16\kappa\\
+   &\quad-r^2-17r+9<0 .
+ \end{aligned}
+\]
+The two terms added to $8G$ are nonnegative. Hence $G<0$.
+At an earlier length $F(v)$ stays fixed and $U_m(\ell)$ decreases
+by $m-1$ per removed box.
+Apply \eqref{eq:penalty} and \eqref{eq:vectors}.
+\end{proof}
+
+\begin{lemma}[Lengths allowed by rigidity]\label{lem:rigidlength}
+Suppose $m\ge2$ and $\ell=H(a)-H(a-m)\ge H(m+1)$ for an integer
+$a\ge m$. Then $M_m(\ell)<M_{m+1}(\ell)$.
+\end{lemma}
+
+\begin{proof}
+Feasibility implies $a\ge m+2$, since $a=m+1$ gives $H(m+1)-1$.
+Write $b=a-m$. If $2\le b\le r=m+1$, choose
+\[
+ D=a-1,\qquad q=r-b,\qquad N=b(b-1).
+\]
+Since $D-r=b-2$, the volume is
+\[
+ C=H(a-1)-H(b-2)+(r-b)a-\tbinom{r-b}{2}
+  =H(a)-H(b)-b(b-1).
+\]
+Hence $C+N=\ell$. Write $U=(2m+1)\ell-2h(m)$ for the uniform bound.
+By \eqref{eq:vectors} and $h(r)-h(m)=H(m)$ the gain is
+\[
+ \begin{aligned}
+ 3\ell+2F(v)-U
+   &=2\ell-2mN-2H(m)-q(r-q)(r+2)\\
+   &=3b(b-1)>0 ,
+ \end{aligned}
+\]
+where the second line uses $2(\ell-H(m))=mb(m+b+2)$.
+This proves strict comparison for $2\le b\le r$.
+
+Here $N$ may exceed $D-q$, as allowed in Remark~\ref{rem:anypadding}.
+If $b>r$, then
+$\ell\ge H(2m+2)-H(m+2)\ge H(2m+1)-H(m)$.
+The second inequality has difference
+$t(2m+2)-t(m+2)-t(m+1)=m^2+m-1>0$.
+Apply Lemma~\ref{lem:threshold} with $D=2m+1$, since
+$4m(2m+1)>(m+1)^2$.
+\end{proof}
+
+\Needspace{7\baselineskip}
+Together these comparisons give the following three ranges.
+
+\begin{theorem}[Ranges in the original formalization]\label{t:lean}
+For $m\ge1$, $r=m+1$ and $\ell\ge H(r)$, the Lean project proves
+$M_m(\ell)<M_r(\ell)$ in each of the following cases.
+\begin{enumerate}
+\item $m\in\{1,2,3\}$.
+\item For some $D\ge r$, $\ell\ge H(D)-H(D-r)$ and $4D(D-r)\ge r^2$.
+\item $m\ge2$ and the comparison value $3\ell+2F(v)$ in
+\eqref{eq:vectors} is at least $(2m+1)\ell-2h(m)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The first two cases are Lemmas~\ref{lem:smallm} and~\ref{lem:threshold}.
+In the third, Lemma~\ref{lem:end} and Lemma~\ref{p:vectors}
+leave only equality with the uniform bound. By Lemma~\ref{lem:rigid}
+this requires a length covered by Lemma~\ref{lem:rigidlength}.
+\end{proof}
+
+\Needspace{18\baselineskip}
+\begin{lemma}[Short lengths and exponent four]\label{cor:four}
+Theorem~\ref{t:lean} covers all feasible comparisons for $\ell\le43$.
+For $m=4$, only $44,45,48,49$ escape the numerical criteria of
+that theorem. Lemma~\ref{lem:fourfive} below covers all four.
+\end{lemma}
+
+\begin{proof}
+For $m=4$ the threshold leaves only $D=5,6$.
+Indeed $4\cdot6\cdot1<25\le4\cdot7\cdot2$.
+For each $D$ the table gives the initial lengths $C$ and the
+initial differences $U_4(C)-F(v)$ in order $q=0,\ldots,4$.
+\begin{center}\small
+\begin{tabular}{@{}cll@{}}
+\toprule
+$D$ & $C$ & $U_4(C)-F(v)$\\
+\midrule
+5 & $35,41,46,50,53$ & $-15,-7,-5,-9,-19$\\
+6 & $55,62,68,73,77$ & $-35,-28,-27,-32,-43$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Adding $N$ boxes adds $3N$ to the difference. For $0\le N\le D-q$
+the only positive differences occur at $D=5$ with $q=1$, $N=3,4$
+or $q=2$, $N=2,3$. Theorem~\ref{t:lean} covers all other blocks
+and lengths. Since $H(6)=56$,
+no $m\ge5$ is feasible for comparison at $\ell\le43$.
+These are the conclusions used from \texttt{maximum\_four}
+and \texttt{first\_43}.
+\end{proof}
+
+\section{Additional exclusions in the endomorphism bound}\label{sec:extended}
+
+The degree restriction on the image of $x^i$ in Lemma~\ref{lem:end}
+can miss forbidden monomials of degree at least $i$. We count these
+additional exclusions. The count resolves the four lengths left
+by Lemma~\ref{cor:four} and extends the verified ranges through
+exponent five. This section describes the separate Lean development
+\texttt{TheoremA\_Diagonals}.
+
+\begin{definition}[Excluded coefficients]\label{def:lost}
+Let $U$ be the standard monomials of $I\in\cB_m(\ell)$. For $0\le i<m$
+let $\mathcal L_i(U)$ consist of the monomials $u\in U$ of degree
+at least $i$ for which some plane monomial $v\in\C[y,z]$ satisfies
+$x^iv\notin U$ and $uv\in U$. Write
+\[
+ \Lambda(U)=\sum_{i<m}|\mathcal L_i(U)|,\qquad
+ V_m(a)=H(a)-H(a-m)\quad(a\ge m).
+\]
+The number $V_m(a)$ counts all monomials of degree below $a$
+with $x$-exponent below $m$. The function $V_m$ increases strictly
+because the next degree contributes at least $z^a$.
+\end{definition}
+
+\begin{lemma}[Improved upper bound]\label{lem:lost}
+For the staircase $U$ of $I$ with widths $w$,
+\[
+ T(I)\le (2m+1)\ell-2h(m)-2\Lambda(U),\qquad \Lambda(U)\ge P(w).
+\]
+\end{lemma}
+\begin{proof}
+For $F\in\End_S(R/I)$ and $u\in\mathcal L_i(U)$ choose $v$ as in
+Definition~\ref{def:lost}. The product $vF(x^i)=F(vx^i)$ vanishes.
+The coefficient of $uv$ is the coefficient of $u$ in $F(x^i)$,
+since multiplication by $v$ is injective on the monomials that
+survive. Hence the ambient dimension $\ell-H(i)$ in
+Lemma~\ref{lem:end} drops by at least $|\mathcal L_i(U)|$.
+Summing gives the first bound.
+
+For $i<j$, consider $u=x^iy^bz^{n-b}$ with $j-i\le n<w_i-w_j$
+and $0\le b\le n$. Then $\deg u\ge j$. The multiplier $y^{w_j}$
+kills $x^j$, while $uy^{w_j}$ is standard because its plane degree
+is less than $w_i$. We have found $t(w_i-w_j)-t(j-i)$ members of
+$\mathcal L_j(U)$, disjoint for distinct $i$ by the $x$-exponent.
+Their sum over the pairs is $P(w)$.
+\end{proof}
+
+To count exclusions without knowing the widths, we use only the
+positions of standard monomials in one or two degrees.
+
+\begin{definition}[Prefix coordinates]\label{def:prefix}
+Write $[u,v,n]$ for $x^uy^{v-u}z^{n-v}$, where $0\le u\le v\le n$.
+If $[u,v,n]$ is standard, so is every valid triple with all
+coordinates weakly smaller. Indeed, first replace excess $x$ factors
+by $y$, then excess $y$ factors by $z$, then divide by the remaining
+excess power of $z$. By contraposition any triple dominating a
+nonstandard triple is nonstandard.
+\end{definition}
+
+\begin{lemma}[Losses between successive volumes]\label{lem:between}
+Let $m\ge2$, $a\ge m$ and $V_m(a)<\ell<V_m(a+1)$. Then
+$\Lambda(U)\ge m-1$. If also $m\ge4$ and $V_m(a)+1<\ell$, then
+$\Lambda(U)\ge2(m-1)$.
+\end{lemma}
+\begin{proof}
+The lower inequality on $\ell$ forces $z^a\in U$, since some
+standard monomial has degree at least $a$. The upper inequality
+forces $[m-1,a,a]\notin U$, since this triple dominates all the
+monomials counted by $V_m(a+1)$.
+
+If $xy^{a-1}\in U$, set $i=m-1$. The multiplier $y^{a-i}$ kills
+$x^i$. For $u=0,1$ and $0\le j<i$ the $2i$ monomials
+$x^uy^jz^{i-u-j}$ survive multiplication by $y^{a-i}$, since the
+products have degree $a$ and $x$-exponent at most one. They belong
+to $\mathcal L_i(U)$, proving both bounds.
+
+Suppose now that $xy^{a-1}\notin U$. For every $1\le i<m$ the
+monomial $x^iy^{a-i}$ is nonstandard. Take the least $b$ for which
+$x^iy^bz^{a-i-b}\notin U$ and set $v=y^bz^{a-i-b}$.
+If $b=0$ then $z^iv=z^a\in U$. If $b>0$, the triple
+$[i,i+b-1,a]$ is standard by minimality. It dominates
+$[0,b,a]$, the triple of $z^iv$. Thus $z^i\in\mathcal L_i(U)$
+in both cases. This proves the first bound.
+
+For the second bound suppose $m\ge4$ and $\ell>V_m(a)+1$.
+At least one of $yz^{a-1}$ and $z^{a+1}$ is standard. Otherwise
+the only possible standard monomial of degree at least $a$ is $z^a$.
+If $yz^{a-1}$ is absent, every $x^iz^{a-i}$ with $1\le i<m$
+is absent as well, since replacing factors of $x$ could otherwise
+give $yz^{a-1}$. The multiplier $z^{a-i}$ then puts both $z^i$ and $z^{i+1}$
+in $\mathcal L_i(U)$ for $1\le i<m$.
+
+It remains to treat $yz^{a-1}\in U$. For $i\ge2$ the same least
+$b$ as above gives $yz^{i-1}\in\mathcal L_i(U)$. For $b=0$ the
+product is $yz^{a-1}$. For $b>0$ its triple $[0,b+1,a]$ lies below
+$[i,i+b-1,a]$. If $xz^{a-1}\notin U$, row $i=1$ loses both $z$
+and $y$ using $z^{a-1}$. If $xz^{a-1}\in U$, row $i=2$ loses
+$xz$ as well. Indeed $xzv$ is then standard for $b=0$, and for
+$b>0$ its triple $[1,b+1,a]$ lies below $[2,b+1,a]$.
+Thus the $m-2$ rows from $2$ onwards lose at least two each, and
+the first row and any additional loss together supply at least two
+more. This proves $\Lambda(U)\ge2(m-1)$.
+\end{proof}
+
+\begin{lemma}[One box above a rigid length]\label{lem:after}
+Let $m\ge2$, $a\ge m$ and $\ell=V_m(a)+1\ge H(r)$ with $r=m+1$.
+Then $M_m(\ell)<M_r(\ell)$.
+\end{lemma}
+\begin{proof}
+If $a\le m+1$, then $\ell\le V_m(m+1)+1=H(r)$, so equality holds.
+The comparison widths $(r,\ldots,1)$ have
+$F(v)-U_m(\ell)=\ell-H(m)>0$ by \eqref{eq:penalty}.
+If $a>2m+1$, the final argument of Lemma~\ref{lem:rigidlength}
+applies with $D=2m+1$.
+
+For $m+2\le a\le2m+1$, write $b=a-m$. At length $V_m(a)$
+Lemma~\ref{lem:rigidlength} gives an explicit lower bound exceeding
+the uniform upper bound by $3b(b-1)$. Increase its padding by one.
+The lower bound increases by three. Since
+$V_m(a+1)-V_m(a)\ge2$ (both $z^a$ and $yz^{a-1}$ are new),
+Lemmas~\ref{lem:between} and~\ref{lem:lost} bound the new upper
+estimate by the old uniform bound plus $(2m+1)-2(m-1)=3$.
+The strict gain persists.
+\end{proof}
+
+\begin{lemma}[A comparison with slack]\label{lem:slack}
+Let $m\ge4$ and $\ell=C(v)+N$ for any list and padding in
+Definition~\ref{def:prolonged}. Write
+\[
+ g=U_m(\ell)-F(v).
+\]
+If $g<2(m-1)$ then $M_m(\ell)<M_{m+1}(\ell)$.
+\end{lemma}
+\begin{proof}
+Choose $a$ with $V_m(a)\le\ell<V_m(a+1)$, possible since
+$V_m(m)=H(m)$ and $V_m$ is strictly increasing and unbounded.
+For $\ell=V_m(a)$ or $V_m(a)+1$ use
+Lemmas~\ref{lem:rigidlength} and~\ref{lem:after}, respectively.
+At every other length, Lemmas~\ref{lem:between} and~\ref{lem:lost}
+give $\eta(I)\le U_m(\ell)-2(m-1)<F(v)$ for every competitor.
+Lemma~\ref{p:vectors} gives the strict comparison.
+\end{proof}
+
+The next calculation gives additional exclusions for the five
+lengths at exponent five where the preceding criterion falls short.
+
+\begin{lemma}[Five exceptional lengths]\label{lem:fivecost}
+For $m=5$ and $\ell\in\{67,68,72,73,77\}$ we have
+$\Lambda(U)\ge15$ if $[3,6,6]\notin U$. If $[3,6,6]\in U$, then
+$\ell=77$ and $\Lambda(U)\ge14$.
+\end{lemma}
+\begin{proof}
+If $[3,6,6]\in U$ then $\ell\ge V_4(7)=74$. Thus $\ell=77$.
+Since $V_5(7)=80$, $[4,6,6]$ is absent. Multiplication by $y^2$
+kills $x^4$ and preserves each degree-four monomial with $x$-exponent
+at most three, giving $15-1=14$ exclusions in row four.
+
+Now suppose $[3,6,6]$ is absent. We give a small table of witnesses.
+In the table $(u,v)$ abbreviates $[u,v,6]$, and $Z_n$ denotes $z^n$.
+The first column lists standard monomials. The second gives an
+absent monomial. The last four columns count distinct exclusions
+certified in each row by just these data.
+\begin{center}\small
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Present & Absent & $i=1$ & $i=2$ & $i=3$ & $i=4$\\
+\midrule
+$(2,5)$            & $(3,6)$ &0&0&6&9\\
+$(2,4)$            & $(2,5)$ &0&3&6&9\\
+$(1,3)$            & $(2,4)$ &0&3&5&7\\
+$Z_7,(1,2)$        & $(1,3)$ &1&3&6&6\\
+$Z_7,(0,2),(1,1)$  & $(1,2)$ &2&5&5&5\\
+$Z_8,(1,1)$        & $(0,2)$ &1&5&5&5\\
+$Z_7,(0,2)$        & $(1,1)$ &3&4&4&4\\
+$Z_9$              & $(1,1)$ &4&4&4&4\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here is the counting rule. For an absent $(a,b)$ and $i\ge a$
+put $j=\max(0,b-i)$. Then $x^iy^jz^{6-i-j}$ is absent. A present
+$[u,v,n]$ puts all $[\alpha,\beta,t]$ with
+\[
+ i\le t\le i+n-6,\qquad 0\le\beta\le\min(t,v-j),\qquad
+ 0\le\alpha\le\min(\beta,u)
+\]
+in $\mathcal L_i(U)$, using $y^jz^{6-i-j}$ as multiplier.
+For $i<a$ record zero. Otherwise, for each $t,\beta$ take the largest
+admissible $\alpha$ over the present triples and add one, or add zero
+if no triple permits $\beta$. For instance, in the first line at $i=4$
+we have $j=2$, $t=4$, and the four values $\beta=0,1,2,3$ contribute $1+2+3+3=9$.
+Every line has sum at least $15$.
+
+To check coverage, there are at least $67-V_5(6)=12$ standard
+monomials of degree at least six. If $(1,3)$ is present, testing
+$(2,4)$ and then $(2,5)$ gives one of the first three lines.
+If $(1,3)$ is absent, $Z_7$ must be present. Otherwise only degree
+six contributes, with at most seven choices having first coordinate
+zero and at most three having positive first coordinate and second
+coordinate below three. If $(1,2)$ is present use the fourth line.
+If $(1,2)$ is absent and $(0,2)$ is present, the status of $(1,1)$
+selects the fifth or seventh line.
+
+Finally suppose $(0,2)$ is absent. Every standard monomial of degree
+at least six has second coordinate at most one. If $(1,1)$ is present,
+there are at most three choices per degree, so $Z_8$ must be present,
+giving the sixth line. If $(1,1)$ is absent, at most two choices per
+degree remain. Without $Z_9$ these would contribute at most six.
+Thus the last line applies. This exhausts the cases.
+\end{proof}
+
+
+\Needspace{19\baselineskip}
+\begin{lemma}[Exponents four and five, and lengths through $95$]\label{lem:fourfive}
+For $\ell\ge H(m+1)$, strict comparison holds whenever $m\le5$
+or $\ell\le95$.
+\end{lemma}
+\begin{proof}
+Lemma~\ref{lem:smallm} treats $m\le3$. For $m=4$, the four
+lengths left by Lemma~\ref{cor:four} give $g=2,5,1,4$ in order.
+All four values are less than six, so Lemma~\ref{lem:slack} applies.
+
+For $m=5$ the length threshold holds from $D=8$ onwards because
+$4\cdot8\cdot2\ge36$. At $D=6,7$ the initial values for
+$q=0,\ldots,5$ are
+\begin{center}\small
+\begin{tabular}{@{}cll@{}}
+\toprule
+$D$ & $C(v)$ & $U_5(C(v))-F(v)$\\
+\midrule
+6 & $56,63,69,74,78,81$ & $-21,-8,-2,-3,-11,-26$\\
+7 & $83,91,98,104,109,113$ & $-48,-36,-31,-33,-42,-57$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Adding $4N$ with $0\le N\le D-q$ gives $g\ge8$ only at lengths
+$67,68,72,73,77$, with values $8,12,10,14,9$. The other lengths
+satisfy Lemma~\ref{lem:slack}. At each of the five lengths
+Lemma~\ref{lem:fivecost} gives $\Lambda(U)>g$. Hence
+$\eta(I)\le U_5(\ell)-\Lambda(U)<F(v)$ by Lemma~\ref{lem:lost}.
+Apply Lemma~\ref{p:vectors}.
+
+For $m=6$, the feasible lengths through $95$ start at $84$.
+For $84\le\ell\le91$ take $D=7,q=0$, giving
+$g=-28+5(\ell-84)\le7$. For $92\le\ell\le95$ take $D=7,q=1$,
+giving $g=-9+5(\ell-92)\le6$. Both bounds are less than ten.
+Lemma~\ref{lem:slack} applies again. Finally $H(8)=120$ rules
+out $m\ge7$ for these lengths.
+\end{proof}
+
+\begin{remark}[Formal statements]\label{rem:morelean}
+The declaration \texttt{Hilbert.verified\_ranges\_A} combines
+the conclusions for $m\le5$, $\ell\le95$, the threshold of
+Lemma~\ref{lem:threshold}, the lengths $V_m(a)$ and $V_m(a)+1$,
+and the strict inequality of Lemma~\ref{lem:slack}.
+The declarations \texttt{cost\_bound}, \texttt{single\_cost} and
+\texttt{double\_cost} give the exclusion estimates used here.
+The table reorganizes the witness argument in \texttt{New/Five.lean}.
+The paper counts some extra coefficients. For instance the Lean
+proof uses ten exclusions at length $77$ when $[3,6,6]$ is present,
+already enough because $g=9$.
+\end{remark}
+
+\section{Formal reductions and verification}\label{sec:remaining}
+
+We first give the original reduction to staircase ranks and the
+sufficient deficit bound used in the public project. We then use
+Section~\ref{sec:extended} to remove the cases settled by the later
+formalization. The resulting statement, \texttt{Narrow}, concerns
+only staircases that lose few enough coefficients to remain possible
+competitors.
+
+\begin{definition}[Range of the original reduction]\label{def:remaining}
+With $0\le N\le D-q$ as in Remark~\ref{rem:anypadding}, impose
+\[
+ m\ge4,\qquad 4D(D-r)<r^2,\qquad
+ 3\ell+2F(v)<(2m+1)\ell-2h(m),
+\]
+excluding lengths $H(a)-H(a-m)$ for integers $a\ge m$.
+\end{definition}
+
+\begin{example}[A length settled by the exclusion estimate]\label{ex:45}
+For $m=4$ and $\ell=45$, the comparison block has $D=5$, $q=1$,
+$N=4$ and $G=5$. The list $(6,4,3,2,1)$ has $C=41$ and $F(v)=115$.
+The comparison gives $365$ while the uniform upper bound gives $375$.
+The nearest rigid lengths are $H(5)-H(1)=34$ and $H(6)-H(2)=52$.
+Thus $45$ belongs to the original range. The newer
+Lemma~\ref{lem:between} gives $\Lambda(U)\ge6$, reducing the upper
+bound to $375-12=363<365$.
+\end{example}
+
+\begin{definition}[Rank of the staircase equations]\label{def:shiftrank}
+Let $U$ be the set of standard monomials of an ideal $I\in\cB_m(\ell)$.
+On the vector space with basis $U$, write $X_1,X_2,X_3$ for
+multiplication by $x,y,z$, respectively, sending a monomial outside
+$U$ to zero. Put $[A,B]=AB-BA$. Let $\sigma(U)$ be the rank of
+the map taking three endomorphisms $D_1,D_2,D_3$ to the array
+\[
+ \big([X_i,D_j]-[X_j,D_i]\big)_{1\le i,j\le3}.
+\]
+The statement \texttt{Outstanding} asks, for every $m,\ell$ in
+Definition~\ref{def:remaining} and every such $U$, for a staircase
+$V$ of an ideal in $\cB_{m+1}(\ell)$ satisfying $\sigma(V)<\sigma(U)$.
+\end{definition}
+
+\begin{lemma}[Formal reduction]\label{prop:reduction}
+The full maximum conjecture is equivalent to the staircase rank
+comparison \texttt{Outstanding} on the range of
+Definition~\ref{def:remaining}.
+\end{lemma}
+
+\begin{proof}
+For the ideal of $U$ we have
+\[
+ T(I)=3\ell^2-\sigma(U)-(\ell^2-\ell)=2\ell^2+\ell-\sigma(U).
+\]
+Indeed the three-variable version of \eqref{eq:koszul} has middle
+cocycles given by the displayed equations of
+Definition~\ref{def:shiftrank}. The first differential takes a
+single endomorphism $F$ to $([X_i,F])_i$. Its kernel is
+$\End_R(R/I)\cong R/I$ and its image has dimension $\ell^2-\ell$.
+Subtracting this dimension from the dimension of the cocycles proves
+the formula, since the first cohomology has dimension $T(I)$.
+
+If the maxima are strictly ordered, take $V$ attaining $M_{m+1}(\ell)$.
+The formula gives $\sigma(V)<\sigma(U)$ for every $U$ of exponent
+$m$. Conversely, apply the rank comparison to a staircase attaining
+$M_m(\ell)$. The resulting $V$ witnesses strict inequality. Both
+maxima exist by Lemma~\ref{cor:feasible}. Outside this original
+range use Theorem~\ref{t:lean} and Lemma~\ref{lem:rigidlength}.
+This equivalence is \texttt{final\_reduction} in Lean.
+\end{proof}
+
+\Needspace{7\baselineskip}
+To express the remaining gap, we measure the obstruction to lifting a plane deformation.
+
+\begin{definition}[Obstruction map]\label{def:obstruction}
+Fix $I\in\cB_m(\ell)$. Let $W=\End_\C(R/I)$, and let $X,Y,Z_0$ denote multiplication by
+$x,y,z$. Write $[U,V]=UV-VU$ and put
+\[
+ \mathcal K=\{(P,Q)\in W^2:[Y,Q]=[Z_0,P]\},\qquad
+ \mathcal L=\{([Y,F],[Z_0,F]):F\in W\}.
+\]
+Define $\mathcal O:\mathcal K\to W^2/\mathcal L$ by
+$\mathcal O(P,Q)=([X,P],[X,Q])\bmod\mathcal L$.
+\end{definition}
+
+\begin{lemma}[Exact deficit]\label{prop:obstruction}
+With $Z=\End_S(R/I)$,
+\[
+ T(I)+\rk\mathcal O=\ell+2\dim Z .
+\]
+In particular, the deficit from the uniform bound is
+\[
+ \delta(I):=(2m+1)\ell-2h(m)-T(I)
+       =2\big(m\ell-h(m)-\dim Z\big)+\rk\mathcal O .
+\]
+\end{lemma}
+
+\begin{proof}
+A pair $(P,Q)\in\mathcal K$ lifts to a first-order commuting triple
+exactly when $[Y,F]=[X,P]$ and $[Z_0,F]=[X,Q]$ admit a simultaneous
+solution $F$. This is the condition $(P,Q)\in\ker\mathcal O$.
+The lifts form a translate of $Z$. For $A\in W$, cyclicity of trace gives
+\[
+ \tr(A([Y,Q]-[Z_0,P]))=\tr([A,Y]Q)-\tr([A,Z_0]P).
+\]
+The pairing is nondegenerate and $P,Q$ are independent variables.
+Thus the annihilator of the image of $(P,Q)\mapsto[Y,Q]-[Z_0,P]$ is $Z$,
+so $\dim\mathcal K=\ell^2+\dim Z$.
+
+The commuting triples modulo infinitesimal changes of basis compute
+$\Ext^1_R(R/I,R/I)$ by the three-variable version of
+\eqref{eq:koszul}. The common centralizer of $X,Y,Z_0$ is
+$\End_R(R/I)\cong R/I$, so changes of basis remove $\ell^2-\ell$
+parameters. Thus
+\[
+ T(I)=\dim\mathcal K-\rk\mathcal O+\dim Z-(\ell^2-\ell).
+\]
+Substitution gives both formulas. The first is
+\texttt{tangent\_obstruction} in Lean.
+\end{proof}
+
+\Needspace{7\baselineskip}
+The deficit measures exactly how much the uniform estimate must improve.
+
+\begin{lemma}[Sufficient gap bound]\label{cor:gapbound}
+In the notation of Definition~\ref{def:remaining}, the single premise \texttt{GapBound} of the formal implication
+\texttt{sufficient} is that every $I\in\cB_m(\ell)$ on this original
+range satisfies
+\[
+ \delta(I)>(2m+1)\ell-2h(m)-\big(3\ell+2F(v)\big).
+\]
+This premise implies Theorem~\ref{thm:main}.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{prop:obstruction} this says $T(I)<3\ell+2F(v)$.
+Apply Lemmas~\ref{p:vectors} and~\ref{prop:reduction}.
+\end{proof}
+
+\begin{definition}[The narrower assertion]\label{def:narrow}
+Let $m\ge6$, $r=m+1$, $D\ge r$, $0\le q<r$, $0\le N\le D-q$,
+and take $v_i=D-i+\ind_{i<q}$ and $\ell=C(v)+N$.
+Assume
+\[
+ 4D(D-r)<r^2,\qquad \ell\ge96,\qquad V_m(a)+1<\ell<V_m(a+1)
+ \quad\text{for some }a\ge m .
+\]
+The statement \texttt{Narrow} asks that for every $I\in\cB_m(\ell)$
+with staircase $U$ satisfying
+\[
+ 2(m-1)\le\Lambda(U)\le U_m(\ell)-F(v)
+\]
+one has $T(I)<M_r(\ell)$.
+\end{definition}
+
+\begin{lemma}[Earlier formal reduction]\label{lem:narrow}
+The strict monotonicity assertion of Theorem~\ref{thm:main} is
+equivalent to \texttt{Narrow}.
+\end{lemma}
+\begin{proof}
+Strict monotonicity gives $T(I)\le M_m(\ell)<M_r(\ell)$ for every
+ideal in the narrower range. Conversely, assume \texttt{Narrow}.
+Choose the block of $\ell$ and an ideal attaining $M_m(\ell)$.
+Lemma~\ref{lem:fourfive} handles $m\le5$ or $\ell\le95$.
+Lemma~\ref{lem:threshold} applies if $4D(D-r)\ge r^2$.
+Choose $a$ with $V_m(a)\le\ell<V_m(a+1)$. The lengths $V_m(a)$ and $V_m(a)+1$
+are settled by Lemmas~\ref{lem:rigidlength} and~\ref{lem:after}.
+
+In every remaining case Lemma~\ref{lem:between} gives the lower bound
+on $\Lambda(U)$. If $\Lambda(U)>U_m(\ell)-F(v)$,
+Lemmas~\ref{lem:lost} and~\ref{p:vectors} give
+$M_m(\ell)=T(I)<3\ell+2F(v)\le M_r(\ell)$. Otherwise the ideal
+meets every hypothesis of \texttt{Narrow}, so the same strict
+comparison of maxima follows. The equivalence is
+\texttt{Hilbert.theoremA\_iff\_narrow} in Lean.
+\end{proof}
+
+\begin{example}[First length left by the scalar criteria]\label{ex:ninety-six}
+For $m=6$ and $\ell=96$ take $D=7$, $q=1$ and $N=4$.
+Then $V_6(7)=83$, $V_6(8)=116$, $C(v)=92$ and $F(v)=399$.
+Since $U_6(96)=410$, the only possible costs in
+Definition~\ref{def:narrow} are $10$ and $11$. This calculation
+does not assert that either cost occurs.
+\end{example}
+
+\Needspace{31\baselineskip}
+\begin{remark}[Scope of verification]\label{rem:scope}
+Lean 4.21 checks the following reduction of Theorem~\ref{thm:main}.
+For strongly stable monomial ideals over the complex numbers,
+\texttt{Hilbert.hybrid\_statement} proves the ideal-by-ideal comparison
+from the single premise \texttt{Hilbert.finite\_run = true}.
+For each admissible ideal of exponent $m$ the conclusion supplies an
+ideal of exponent $m+1$ at the same length with larger tangent dimension.
+Applying the conclusion to a maximizer gives the strict inequality.
+We use the characteristic-zero identification of Borel-fixed ideals
+with strongly stable monomial ideals outside Lean.
+
+The declaration \texttt{Hilbert.hybrid\_comparison} derives both
+inequalities of Theorem~\ref{thm:comparison} from the same premise.
+For $m\ge1000$, \texttt{Hilbert.strict\_large} proves strict increase
+without a computational hypothesis. The proof uses bounds on the
+diagonal kernels and a reduction to scalar inequalities. The formal
+argument can bypass intermediate statements of the paper, including
+the earlier reduction to \texttt{Narrow}. The accompanying reader
+lists the scope of each correspondence separately.
+
+For $1\le m\le999$, the original C++ program and a variant following
+the Lean interval tests each checked $1\,643\,504$ tuples and reported
+no unresolved cases. The variant shares code with the original.
+Agreement of the executions does not prove that either program
+implements the Lean predicate. The hybrid proof relies on that
+correspondence and on the correctness of the external executions.
+The Lean axiom report for the implication lists only propositional
+extensionality, classical choice and the quotient axiom.
+The computation remains a hypothesis in Lean.
+\end{remark}
+
+\begin{thebibliography}{ReS}
+\bibitem[ARZ]{ARZ}
+A.~Ascott, F.~Rezaee and Z.~Zhou,
+\emph{A monotonicity conjecture for the local maximal singularity of the
+Hilbert scheme of points}, \arxiv{2506.17704v2} (2026).
+
+\bibitem[MR]{MR}
+O.~Mackenzie and F.~Rezaee,
+\emph{A proof of the Brian\c con--Iarrobino conjecture in three dimensions},
+\arxiv{2508.21717} (2025).
+
+\bibitem[ReS]{ReS}
+F.~Rezaee and P.~Saberi,
+\emph{An obstruction to the maximal singularity of the Hilbert scheme
+of points on threefolds}, \arxiv{2609.04054} (2026).
+\end{thebibliography}
+
+\end{document}
