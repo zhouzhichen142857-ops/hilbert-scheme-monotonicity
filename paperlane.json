@@ -1,0 +1,347 @@
+{
+  "schema": 1,
+  "papers": [
+    {
+      "source": "hexagon",
+      "id": "2612.10611",
+      "version": 3,
+      "results": [
+        {
+          "label": "Theorem 1.2",
+          "declaration": "Hilbert.hybrid_statement",
+          "note": "Hybrid. Lean proves Theorem 1.2 assuming the finite check succeeds. Both C++ runs passed for 1–999. Lean independently proves the result for m ≥ 1000, m ≤ 15, or ℓ ≤ 968. The correspondence between C++ and Lean’s checker is trusted externally."
+        },
+        {
+          "label": "Theorem 1.3",
+          "declaration": "Hilbert.hybrid_comparison",
+          "note": "Hybrid. Lean proves both inequalities at each cyclic stopping point assuming finite_run = true. C++ verifies the finite range. Lean proves both inequalities for m ≥ 1000 without that premise."
+        },
+        {
+          "label": "Lemma 2.4",
+          "declaration": "Hilbert.Lists.below_height",
+          "note": "Partial. Lean proves the height criterion, the strict drop, the adjacent comparison, monotonicity of each excess profile, the row sums and total length. Identifying the kernel with the direct sum of cyclic strings remains open."
+        },
+        {
+          "label": "Lemma 2.6",
+          "declaration": "Hilbert.Koszul.opposite_rank",
+          "note": "Partial. The trace pairing and its radical, opposite ranks and graded Euler identity are proved in the finite commutator complex. The Ext duality and functoriality for all finite-length plane modules are open."
+        },
+        {
+          "label": "Lemma 2.7",
+          "declaration": "Hilbert.Koszul.positive_diagonals",
+          "note": "Partial. Both displayed equations are proved after clearing the factor of two, in the graded commutator model for every Borel staircase. Identifying these spaces and maps with the paper’s plane Ext groups remains open."
+        },
+        {
+          "label": "Lemma 2.8",
+          "declaration": "Hilbert.Koszul.pair_proved",
+          "note": "Partial. The required dimension upper bound holds for actual pair images. Lean proves the rectangular Euler identity and the coefficient restrictions from the colon ideal. The exact equality in the paper for the full plane Ext group remains separate."
+        },
+        {
+          "label": "Lemma 2.9",
+          "declaration": "Hilbert.Koszul.source_checked",
+          "note": "Partial. Both dimension bounds hold for the actual coordinate kernels. Precomposition forces vanishing on the preceding slice. Descending through its columns bounds each remaining space by the sum of the truncated string lengths. The paper’s identifications with the full plane Hom spaces are separate."
+        },
+        {
+          "label": "Lemma 2.11",
+          "declaration": "Hilbert.Koszul.free_checked",
+          "note": "Formalised. For any valid choice of pivots, free_checked proves the inequality after multiplying by two and adding 3ℓ. The pair, target and source estimates all follow from the staircase and width hypotheses."
+        },
+        {
+          "label": "Lemma 2.12",
+          "declaration": "Hilbert.Koszul.last_pair_bound",
+          "note": "Formalised. The last-pair inequality holds for every Borel staircase with its widths. The proof uses the colon dimension bound and the detecting generator presentation on the actual target kernels."
+        },
+        {
+          "label": "Lemma 3.2",
+          "declaration": "Hilbert.Lists.penalty_identity",
+          "note": "Formalised. All three comparisons are proved for every staircase and its widths. The code substitutes E₀ = ℓ − C(w), clears the factor of two in η, and uses a direct count of excluded coefficients."
+        },
+        {
+          "label": "Lemma 3.3",
+          "declaration": "Hilbert.Lists.exact_triangle",
+          "note": "Partial. Equality is checked for the consecutive balanced widths with at least two slices. The general triangular list construction and its equality remain open."
+        },
+        {
+          "label": "Lemma 3.4",
+          "declaration": "Hilbert.Pad.padding",
+          "note": "Formalised. For any admissible staircase, padding adds p pure z-boxes, preserves all widths and increases T by at least 3p. Lean proves the one-box step by specializing a linear family of shift equations, then iterates it. The result applies to every maximum."
+        },
+        {
+          "label": "Lemma 3.5",
+          "declaration": "Hilbert.Pad.arbitrary_lower",
+          "note": "Formalised. Feasibility and attainment hold at the stated threshold. For every positive decreasing width list with C ≤ ℓ, balancing followed by the padded lower bound gives 3ℓ + 2F ≤ M. For m = 1 the three scalar directions and padding suffice."
+        },
+        {
+          "label": "Lemma 3.7",
+          "declaration": "Hilbert.Lists.extremal",
+          "note": "Formalised. Lean proves prefix dominance, the volume and pair-sum deficits, the balanced penalty and both increments. The rollover identifies the last increment with the next base width."
+        },
+        {
+          "label": "Lemma 3.8",
+          "declaration": "Hilbert.Lists.adding_slice",
+          "note": "Formalised. At v + 1 ≥ t(m + 1), Lean proves the volume inequality at v and the strict F comparison at v + 1. Reindexing the latter gives the second assertion."
+        },
+        {
+          "label": "Lemma 3.10",
+          "declaration": "Hilbert.Pad.at_endpoint",
+          "note": "Formalised. The endpoint reduction uses the proved padding theorem. The full positive-part loss bound holds at every endpoint witness. The formula for G uses the balanced penalty identity."
+        },
+        {
+          "label": "Lemma 3.11",
+          "declaration": "Hilbert.Lists.parameter_bound",
+          "note": "Formalised. Every endpoint failure has nonnegative gap and D < 4(m + 1). The numerical domain of the checker is deduced from those bounds."
+        },
+        {
+          "label": "Example 3.12",
+          "declaration": "Hilbert.upper28",
+          "note": "Partial. The equality of the crude numerical bounds is illustrated here. The stronger upper bound at 28 is checked separately in the rigid case."
+        },
+        {
+          "label": "Lemma 3.13",
+          "declaration": "Hilbert.Lists.necessary",
+          "note": "Formalised. The result applies to each actual witness at an endpoint. Lean proves positivity of ν, A and K, the identity for the excess, the formula for K, the upper bounds on V and K, and both lower bounds on K. Products clear the denominators."
+        },
+        {
+          "label": "Lemma 4.2",
+          "declaration": "Hilbert.Lists.width_variation",
+          "note": "Formalised. Both bounds hold at every actual witness. Lean counts the pairs spanning each gap, proves the mean distance m/2 by reversing both intervals, then applies the width penalty estimate."
+        },
+        {
+          "label": "Lemma 4.3",
+          "declaration": "Hilbert.Lists.linear_drop",
+          "note": "Formalised. Lean checks the linear and middle weighted drop identities and comparison bounds for slice widths and excesses."
+        },
+        {
+          "label": "Lemma 4.4",
+          "declaration": "Hilbert.Lists.weight_tail",
+          "note": "Formalised. The weight vanishes at every index at least x. Lean proves both finite sum inequalities, the pointwise bound and the exact minimum using an attained lower bound. The sums agree with their infinite versions by finite support."
+        },
+        {
+          "label": "Lemma 4.5",
+          "declaration": "Hilbert.Koszul.projection_checked",
+          "note": "Formalised. Lean proves the optimized real projection bound at each endpoint witness without an extra geometric assumption."
+        },
+        {
+          "label": "Lemma 4.6",
+          "declaration": "Hilbert.Koszul.middle_checked",
+          "note": "Formalised. For each positive exponent and active endpoint witness, middle_checked proves the real bound. On each side the proof groups the kernel costs by slice. Shifting each left partner by one leaves distinct cut indices, giving the weighted coefficient bound. The final step minimises using A and A plus the middle coefficient."
+        },
+        {
+          "label": "Lemma 4.7",
+          "declaration": "Hilbert.Lists.plateau",
+          "note": "Formalised. Discrete concavity and the area bound give the plateau estimate for descending widths and its application to witnesses."
+        },
+        {
+          "label": "Lemma 4.8",
+          "declaration": "Hilbert.Lists.target_at_failure",
+          "note": "Formalised. Lean proves the real bound for actual slice excesses at a failure. The integer validation lemma bounds the same sum after multiplication by the checker scale."
+        },
+        {
+          "label": "Lemma 4.9",
+          "declaration": "Hilbert.Koszul.residual_checked",
+          "note": "Partial. Lean proves the scaled c = 1 test used in the checker for all active witnesses. The full real-parameter version remains separate."
+        },
+        {
+          "label": "Lemma 5.2",
+          "declaration": "Hilbert.Lists.endpoint_parameters",
+          "note": "Partial. endpoint_parameters bounds d, c and G+ℓ by combining the failure gap with volume_floor. weight_estimates and mid_estimate bound both costs. necessary_calc supplies the lower bounds on K in integer form. The proof uses non-strict bounds where sufficient."
+        },
+        {
+          "label": "Lemma 5.3",
+          "declaration": "Hilbert.Boxes.big_volume",
+          "note": "Partial. big_volume uses integer subdivisions and both cubic inequalities. The parameter estimates used here follow from the witness in large_inputs."
+        },
+        {
+          "label": "Lemma 5.5",
+          "declaration": "Hilbert.Lists.append_gain",
+          "note": "Partial. For a new width a ≤ c, snoc_data computes the increments t(a) and a(s+m). If ν < c, append ν and ν+1 separately. The first choice bounds the gain from below and the second bounds A from above. The resulting contradiction gives c ≤ ν. append_gain derives the cleared lower bound on K needed by small_two."
+        },
+        {
+          "label": "Observation 5.6",
+          "declaration": "Hilbert.Boxes.normalized_real",
+          "note": "Formalised. All 4 × 2,560 real comparisons follow from checked integer inequalities. Interval specifies the radical by its cube over ℝ, including the coefficient in the middle estimate. Applications to failure parameters are separate results."
+        },
+        {
+          "label": "Lemma 5.7",
+          "declaration": "Hilbert.Boxes.small_two",
+          "note": "Partial. small_two applies the four normalized rows, with a separate comparison for c = ν = 2. append_gain and large_inputs now discharge its hypotheses for a hypothetical large-exponent failure."
+        },
+        {
+          "label": "Lemma 5.8",
+          "declaration": "Hilbert.Lists.same_step",
+          "note": "Partial. step_volume and step_edge localize the remainder. same_step proves c = 1 and A ≤ ν(m−p+2). last_from_test uses the resulting bound on p and the actual integer shift of the checker."
+        },
+        {
+          "label": "Lemma 5.9",
+          "declaration": "Hilbert.Boxes.last_from_test",
+          "note": "Partial. radical_estimate checks the coefficient 3.38m. last_from_test chooses k = p + shift + 60, keeping the denominator equal to 61. last_scalar gives the contradiction. These estimates are applied inside large_inputs and large_scalar."
+        },
+        {
+          "label": "Lemma 5.10",
+          "declaration": "Hilbert.strict_large",
+          "note": "Formalised. Unconditional Lean proof for m ≥ 1000. Every endpoint failure yields an active witness. Its last-pair bound supplies the final input to large_inputs. The resulting scalar constraints contradict the two cubic estimates. Padding gives the strict comparison at every admissible length."
+        },
+        {
+          "label": "Lemma 6.2",
+          "declaration": "Hilbert.Lists.discard",
+          "note": "Formalised. A failure forces a nonnegative gap. Once the floor bound is negative, discard excludes every later D by induction."
+        },
+        {
+          "label": "Lemma 6.3",
+          "declaration": "Hilbert.Lists.integer_middle",
+          "note": "Formalised. The integer bounds for weighted sums are proved. The middle bound uses integer_middle to control both the weighted drops and the weighted source gaps."
+        },
+        {
+          "label": "Lemma 6.5",
+          "declaration": "Hilbert.Lists.interval_test",
+          "note": "Partial. The interval extrema hold for every enclosing interval. The two real inequalities imply the integer tests. interval_test proves that any actual witness satisfying the real estimates survives pruning. Those estimates remain open."
+        },
+        {
+          "label": "Lemma 6.6",
+          "declaration": "Hilbert.Koszul.residual_checked",
+          "note": "Partial. The discrete test now holds for admissible grid weights at actual witnesses. The general real version is open."
+        },
+        {
+          "label": "Lemma 6.9",
+          "declaration": "Hilbert.Lists.adjacent",
+          "note": "Formalised. The adjacent excess inequality holds for every pair of consecutive columns in the x direction of an actual Borel staircase. The code derives the inequality from the shifted height bound and the first entry of the excess profile."
+        },
+        {
+          "label": "Observation 6.11",
+          "declaration": "Hilbert.Certificate.checked_15",
+          "note": "Partial. External C++ verification passed for 1–999. The original and modified runs each visited 1,240,990,505 intervals in 47,692,225 eligible blocks. They tested 1,643,504 tuples with zero unresolved cases. The variant uses Lean’s truncated subtraction and checks all rows. The two runs share code. Lean separately checks all blocks for 9–15."
+        },
+        {
+          "label": "Lemma 6.12",
+          "declaration": "Hilbert.finite_spec",
+          "note": "Hybrid. C++ verified exponents 1–999. Lean proves that success of the finite checker implies the two comparison inequalities. The correspondence between the C++ runs and finite_run is trusted externally."
+        },
+        {
+          "label": "Lemma 8.2",
+          "declaration": "Hilbert.stairs_borel",
+          "note": "Partial. The displayed generator and socle families yield independent parameters. The general bound does not require, or assert, that both lists are exhaustive."
+        },
+        {
+          "label": "Lemma 8.3",
+          "declaration": "Hilbert.x_rule",
+          "note": "Partial. The crossing hypothesis implies compatibility with multiplication. The converse in the paper is not separately certified."
+        },
+        {
+          "label": "Lemma 8.4",
+          "declaration": "Hilbert.mid_cross",
+          "note": "Partial. Injection, crossing, and the count t(k) are explicit. The independent directions are packaged with other families in the surjectivity proof."
+        },
+        {
+          "label": "Lemma 8.5",
+          "declaration": "Hilbert.tail_surj",
+          "note": "Partial. The extra coordinates are realised by surjectivity and the overlap vanishes. This is a coordinate formulation of the paper’s construction."
+        },
+        {
+          "label": "Lemma 8.6",
+          "declaration": "Hilbert.root_cross",
+          "note": "Partial. The source controls crossing, cardinality and independence inside the joint construction. There is no separate theorem stating the whole family in the paper’s wording."
+        },
+        {
+          "label": "Lemma 8.7",
+          "declaration": "Hilbert.Lists.witness",
+          "note": "Formalised. The direct lower estimate for the prolonged ideal and the conversion to the pair sum are both proved. The bound allows arbitrary nonnegative padding."
+        },
+        {
+          "label": "Lemma 9.1",
+          "declaration": "Hilbert.tangent_central",
+          "note": "Formalised. The two inequalities are separate declarations. The normalization of penalty m is supplied by the third."
+        },
+        {
+          "label": "Lemma 9.2",
+          "declaration": "Hilbert.near_equality",
+          "note": "Formalised. The near-equality theorem identifies the ideal with a slab and also records its length."
+        },
+        {
+          "label": "Example 9.3",
+          "declaration": "Hilbert.upper28",
+          "note": "Partial. The upper bound T(I) ≤ 184 is explicit. The matching lower estimate uses substitution into the general comparison, without a separate numerical theorem for M₄(28)."
+        },
+        {
+          "label": "Lemma 10.2",
+          "declaration": "Hilbert.first_maximum",
+          "note": "Formalised. The three cases give strictness at every feasible length. The separate first_gap establishes a gap of at least 3. It does not assert the stronger witness estimate +6 in the prose proof."
+        },
+        {
+          "label": "Lemma 10.3",
+          "declaration": "Hilbert.maximum_slim",
+          "note": "Formalised. The statement uses vol r d = H(d) − H(d−r) and the same threshold after clearing denominators."
+        },
+        {
+          "label": "Lemma 10.4",
+          "declaration": "Hilbert.slab_step",
+          "note": "Formalised. slab_step proves the pointwise comparison, even for m = 1. The equivalence max_iff_step converts it to the maximum statement on feasible lengths."
+        },
+        {
+          "label": "Theorem 10.5",
+          "declaration": "Hilbert.through_eight",
+          "note": "Formalised. The three printed ranges are checked. The current Lean files also cover all feasible comparisons with m ≤ 8 or ℓ ≤ 228, and further families."
+        },
+        {
+          "label": "Lemma 10.6",
+          "declaration": "Hilbert.all_four",
+          "note": "Partial. The original maximum_four and first_43 establish the stated coverage. The later all_four includes all four previously exceptional lengths."
+        },
+        {
+          "label": "Lemma 11.2",
+          "declaration": "Hilbert.cost_bound",
+          "note": "Formalised. The dimension loss and its lower bound by the width penalty are checked separately. The two declarations yield the two inequalities. Further linked lemmas check the finite cost certificates for exponents 6, 7 and 8."
+        },
+        {
+          "label": "Lemma 11.4",
+          "declaration": "Hilbert.single_cost",
+          "note": "Formalised. The single and double cost estimates have the stated lower endpoints, strict upper endpoint and exponent restrictions."
+        },
+        {
+          "label": "Lemma 11.5",
+          "declaration": "Hilbert.after_slab",
+          "note": "Formalised. after_slab establishes a witness at volume plus one. The equivalence max_iff_step transports the witness to maxima."
+        },
+        {
+          "label": "Lemma 11.6",
+          "declaration": "Hilbert.slack_step",
+          "note": "Formalised. The polynomial condition in slack_step is the stated strict bound after doubling the normalized gap. Padding is unrestricted."
+        },
+        {
+          "label": "Lemma 11.7",
+          "declaration": "Hilbert.Five.main",
+          "note": "Partial. The absent case supplies fifteen losses. In the present case Lean proves ten, enough for the comparison. The stronger count of fourteen in the paper is not certified by this declaration."
+        },
+        {
+          "label": "Lemma 11.8",
+          "declaration": "Hilbert.up_to_five",
+          "note": "Formalised. The first declaration covers every feasible comparison through exponent five. The second covers all feasible lengths up to 95."
+        },
+        {
+          "label": "Example 12.2",
+          "declaration": "Hilbert.all_four",
+          "note": "Partial. The full exponent-four theorem covers 45. The numerical values shown here are worked out in the paper."
+        },
+        {
+          "label": "Lemma 12.4",
+          "declaration": "Hilbert.final_reduction",
+          "note": "Formalised. final_reduction proves the equivalence with Outstanding. It does not supply Outstanding."
+        },
+        {
+          "label": "Lemma 12.6",
+          "declaration": "Hilbert.tangent_obstruction",
+          "note": "Formalised. The exact rank identity and the deficit formula are separate declarations. The deficit is expressed without subtraction in the final equality."
+        },
+        {
+          "label": "Lemma 12.7",
+          "declaration": "Hilbert.sufficient",
+          "note": "Formalised. The claim is the implication GapBound → MaximumConjecture. Lean writes the comparison value in polynomial form. GapBound remains a premise, so this gives only conditional support for Theorem A."
+        },
+        {
+          "label": "Lemma 12.9",
+          "declaration": "Hilbert.main_iff_nine",
+          "note": "Formalised. Both original equivalences hold. The new reduction further restricts the remaining cases to m ≥ 9 and ℓ ≥ 229, with the other restrictions in NarrowNine."
+        }
+      ]
+    }
+  ]
+}
