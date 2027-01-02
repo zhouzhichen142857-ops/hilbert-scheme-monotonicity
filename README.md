@@ -1,5 +1,9 @@
 # Strict monotonicity of local tangent-space maxima in three variables
 
+[![Paperlane Lean build](https://pragyaangaur.dev/paperlane/lean/zhouzhichen142857-ops/hilbert-scheme-monotonicity.svg)](https://pragyaangaur.dev/paperlane/lean/zhouzhichen142857-ops/hilbert-scheme-monotonicity.html)
+
+The badge links to the latest checked commit. For [Hexagon 2612.10611v3](Monotonicity.pdf), use [the revised Lean project](Monotonicity_Lean.zip) and [result mapping](paperlane.json). The root Lake project is older. A successful root build alone does not verify the archive or the external C++ computation.
+
 > **AI-generated research draft · no human audit**
 >
 > This manuscript and its verification materials were generated with OpenAI ChatGPT and Codex. No human has audited the argument, the code or the correspondence between them. The full result is a proposed proof. Lean verifies only part of the argument.
